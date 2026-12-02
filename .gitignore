@@ -77,3 +77,12 @@ dict_*.json
 MultiCaRe_Dataset/
 hung-tropical-kg/
 *.log
+
+# exp/rag-v2: data source is a symlink to the friend pipeline folder (read-only input), and run outputs
+Main_Pipeline
+rewrite/reports/
+runs/
+
+# derived data: rebuild with python rewrite/build_cases_final.py
+data/cases_final.jsonl
+data/rag_library_v1.jsonl

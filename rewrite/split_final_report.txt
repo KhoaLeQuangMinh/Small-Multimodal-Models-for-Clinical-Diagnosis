@@ -1,0 +1,33 @@
+FINAL split (LOCKED) from rewrite/split_v4.csv, SEED=20261203, grouped by article_id
+  sha256 of split_final.csv: 09991dfab09eccd9538ab99efb469abdb35e9244a9e3f253cb47b3d296c4cb59
+  train:  783 cases (694 usable) | 664 articles
+  val:    150 cases (150 usable) | 148 articles
+  test:   244 cases (244 usable) | 226 articles (unchanged from split_v4)
+
+Checks:
+  ok  no article in two splits
+  ok  test identical to split_v4 test
+  ok  every val and test case is usable and has a main label in group A or B
+  LOW diseases with < 3 val cases: ['Chagas disease']
+
+disease (main label)        train  (usable)   val  test
+amebiasis                      23        21     5     8
+ascariasis                     14        13     3     5
+Chagas disease                 18        11     2     5
+chikungunya                    14        14     3     5
+cutaneous leishmaniasis        29        25     5    11
+cysticercosis                  48        44    10    15
+dengue disease                 76        61    13    25
+echinococcosis                174       157    34    52
+leprosy                        44        42     9    14
+leptospirosis                  31        29     6    10
+malaria                        86        72    15    23
+melioidosis                    28        28     6     8
+paracoccidioidomycosis         22        21     4     6
+scabies                        18        12     3     5
+schistosomiasis                35        33     7    11
+scrub typhus                   21        21     4     7
+strongyloidiasis               27        26     6     8
+typhoid fever                  23        23     5     7
+visceral leishmaniasis         37        35     7    15
+Zika fever                     15         6     3     4

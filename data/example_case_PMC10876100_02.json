@@ -1,0 +1,285 @@
+{
+  "case_id": "PMC10876100_02",
+  "article_id": "PMC10876100",
+  "split": "val",
+  "usable": true,
+  "gold": [
+    "dengue disease"
+  ],
+  "vignette": {
+    "text": "A 43-year-old man, a resident of Uttar Pradesh, driver by occupation, a smoker for 25 years, and occasional alcohol consumer, known patient of diabetes mellitus, presented with a history of acute onset intermittent, high-grade fever associated with chills during the last seven days followed by mild to moderate epigastric pain and two episodes of gum bleeding. He also noticed yellowish discoloration of eyes for three to four days, and throat pain for two days. On examination, the patient was hemodynamically stable with a random blood sugar of 180 mg/dL and had multiple ecchymoses over the arm and abdomen, icterus, and multiple creamy white patches over the tongue, posterior oro-pharyngeal wall and palate. Tenderness was noted on the right hypochondriac region; on respiratory system examination, the patient had inspiratory crackles over bilateral infra-axillary and infra-scapular areas. The rest of the systemic examination was unremarkable. Baseline blood investigation showed hematocrit of 39.7%, thrombocytopenia of 19,000/mm3, and total leukocyte count of 6,700/mm3; liver function test showed total bilirubin of 3.56 mg/dL, direct bilirubin of 2.00 mg/dL, SGPT of 450 Units/liter and SGOT of 633 Units/liter, with alkaline phosphatase of 559 Units/liter. The renal function test was within normal limits. Viral markers (anti-HCV, anti-HIV I/II, and HBsAg) were non-reactive. Serum HBA1C level was 10%. Fundoscopy showed no evidence of hypertensive or diabetic retinopathy, and urine routine microscopy showed no evidence of proteinuria. Abdominal ultrasonography showed grade II fatty liver with coarse liver echotexture without any sign of portal hypertension or dilatation of biliary radicle. Upper gastrointestinal endoscopy showed evidence of oro-pharyngeal candidiasis but not esophageal involvement or any varices there.",
+    "captions": [
+      "Oro-pharyngeal candidiasis and purpuric spots over abdomen. Case 2 has similar lesions over the dorsum of the tongue and post pharynx.",
+      "Oro-pharyngeal candidiasis and purpuric spots over abdomen. Erythematous skin rashes all over the body. Abdomen shown)."
+    ],
+    "words": 266,
+    "case_presentation": 5,
+    "case_type": "first_presentation"
+  },
+  "labels": [
+    {
+      "disease": "dengue disease",
+      "role": "main",
+      "group": "A",
+      "final_level": "Strong",
+      "source_label": "confirmed",
+      "lab_proof_met": [
+        "D1"
+      ],
+      "met": [
+        "D0",
+        "D1"
+      ],
+      "not_met": [
+        "D6",
+        "D7"
+      ],
+      "quotes": {
+        "D0": [
+          "S1",
+          "acute onset intermittent, high-grade fever associated with chills during the last seven days followed by mild to moderate epigastric pain and two episodes of gum bleeding."
+        ],
+        "D1": [
+          "S8",
+          "A tropical fever workup came positive for dengue NS1 (ELISA method)"
+        ],
+        "D6": [
+          "S6",
+          "SGPT of 450 Units/liter and SGOT of 633 Units/liter"
+        ],
+        "D7": [
+          "S1",
+          "high-grade fever associated with chills during the last seven days followed by mild to moderate epigastric pain and two episodes of gum bleeding."
+        ]
+      },
+      "note": "D5 is not_mentioned because S1 states residence in Uttar Pradesh and dengue 6 years prior without explicitly stating dengue-risk area exposure within 14 days before onset; for D6, the patient was hemodynamically stable (S3), had normal renal function (S7), and transaminases were below 1,000 U/L (S6).",
+      "labeller_model": "Gemini 4 Hydrogen (High)",
+      "labeller_prompt": "check-v4-2026-11-28"
+    }
+  ],
+  "rewrite": {
+    "prompt_version": "rewrite-v4-sentence",
+    "prompt_sha1": "a977d2c9f771",
+    "model": "Gemini Hydrogen (High)",
+    "valid": true,
+    "accepted_errors": [],
+    "masked": [
+      "dengue disease"
+    ],
+    "think": {
+      "core_tension": "A diabetic patient from northern India presented with acute high-grade fever, severe thrombocytopenia, marked transaminitis, jaundice, mucocutaneous bleeding, and oral thrush, mimicking other acute tropical febrile illnesses such as leptospirosis, malaria, scrub typhus, or enteric fever.",
+      "current_illness": "The vignette follows the patient's current 7-day acute febrile illness with bleeding and icterus; S8 is the diagnosis point where dengue NS1 ELISA confirms acute dengue disease.",
+      "leak_check": "After deleting the prior dengue history in S1 and the positive dengue NS1 result in S8, the kept findings of fever, gum bleeding, ecchymoses, icterus, severe thrombocytopenia, transaminitis, and negative viral hepatitis/HIV markers narrow to multiple acute tropical febrile syndromes without pointing solely to dengue."
+    },
+    "diagnosis_point": 8,
+    "sentences": [
+      {
+        "s": 1,
+        "action": "delete_part",
+        "delete": [
+          "having a previous history of dengue fever six years back, "
+        ],
+        "reason": "L1/L4: names dengue fever and prior infection while keeping demographics, diabetes, and presenting symptoms"
+      },
+      {
+        "s": 2,
+        "action": "keep",
+        "delete": [],
+        "reason": "KEEP: presenting icterus and throat pain timeline"
+      },
+      {
+        "s": 3,
+        "action": "keep",
+        "delete": [],
+        "reason": "KEEP: vital stability, blood glucose, ecchymoses, icterus, and oral mucosal findings"
+      },
+      {
+        "s": 4,
+        "action": "keep",
+        "delete": [],
+        "reason": "KEEP: abdominal tenderness and respiratory crackles on examination"
+      },
+      {
+        "s": 5,
+        "action": "keep",
+        "delete": [],
+        "reason": "KEEP: negative remainder of systemic examination"
+      },
+      {
+        "s": 6,
+        "action": "keep",
+        "delete": [],
+        "reason": "KEEP: baseline CBC and liver function test results"
+      },
+      {
+        "s": 7,
+        "action": "keep",
+        "delete": [],
+        "reason": "KEEP: normal baseline renal function"
+      },
+      {
+        "s": 8,
+        "action": "delete_part",
+        "delete": [
+          "A tropical fever workup came positive for dengue NS1 (ELISA method), and "
+        ],
+        "reason": "L1/L2: removes positive dengue NS1 confirmation while retaining non-reactive viral hepatitis/HIV markers"
+      },
+      {
+        "s": 9,
+        "action": "keep",
+        "delete": [],
+        "reason": "KEEP: baseline HbA1c reflecting pre-existing diabetes control"
+      },
+      {
+        "s": 10,
+        "action": "keep",
+        "delete": [],
+        "reason": "KEEP: baseline fundoscopy and routine urine microscopy findings"
+      },
+      {
+        "s": 11,
+        "action": "keep",
+        "delete": [],
+        "reason": "KEEP: baseline abdominal ultrasonography findings"
+      },
+      {
+        "s": 12,
+        "action": "keep",
+        "delete": [],
+        "reason": "KEEP: upper GI endoscopy confirming oro-pharyngeal candidiasis without varices"
+      },
+      {
+        "s": 13,
+        "action": "delete_whole",
+        "delete": [],
+        "reason": "L3: post-diagnosis conservative management, platelet transfusion, and improvement"
+      },
+      {
+        "s": 14,
+        "action": "delete_whole",
+        "delete": [],
+        "reason": "L3: post-diagnosis nystatin treatment and response"
+      },
+      {
+        "s": 15,
+        "action": "delete_whole",
+        "delete": [],
+        "reason": "L3: post-diagnosis follow-up resolution of throat pain"
+      },
+      {
+        "s": 16,
+        "action": "delete_whole",
+        "delete": [],
+        "reason": "L3: post-discharge outpatient insulin optimization"
+      }
+    ],
+    "kept_sentences": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "diagnostic_reasoning": [
+      {
+        "disease": "dengue disease",
+        "summary": "Resident of Uttar Pradesh with 7-day acute high-grade fever, chills, epigastric pain, and gum bleeding",
+        "s": 1,
+        "quote": "resident of Uttar Pradesh... acute onset intermittent, high-grade fever associated with chills during the last seven days followed by mild to moderate epigastric pain and two episodes of gum bleeding"
+      },
+      {
+        "disease": "dengue disease",
+        "summary": "Multiple ecchymoses over the arm and abdomen",
+        "s": 3,
+        "quote": "multiple ecchymoses over the arm and abdomen"
+      },
+      {
+        "disease": "dengue disease",
+        "summary": "Severe thrombocytopenia and elevated liver transaminases",
+        "s": 6,
+        "quote": "thrombocytopenia of 19,000/mm3... SGPT of 450 Units/liter and SGOT of 633 Units/liter"
+      },
+      {
+        "disease": "dengue disease",
+        "summary": "Positive dengue NS1 antigen by ELISA",
+        "s": 8,
+        "quote": "tropical fever workup came positive for dengue NS1 (ELISA method)"
+      }
+    ],
+    "alternatives_mentioned": [
+      {
+        "disease": "diabetes mellitus",
+        "s": 1,
+        "quote": "known patient of diabetes mellitus"
+      },
+      {
+        "disease": "hepatitis C, HIV, and hepatitis B",
+        "s": 8,
+        "quote": "viral markers (anti-HCV, anti-HIV I/II, and HBsAg) were non-reactive"
+      },
+      {
+        "disease": "oro-pharyngeal candidiasis",
+        "s": 12,
+        "quote": "evidence of oro-pharyngeal candidiasis"
+      }
+    ],
+    "final_diagnosis": "dengue disease",
+    "caption_prompts": [
+      {
+        "c": 1,
+        "use": "presentation",
+        "keep": true
+      },
+      {
+        "c": 2,
+        "use": "presentation",
+        "keep": true
+      }
+    ],
+    "rubric": {
+      "case_presentation": 5,
+      "differential_diagnosis": "No",
+      "integrative_reasoning": 3,
+      "transparency": 2,
+      "final_diagnosis_stated": "Yes"
+    },
+    "note": "Baseline negative viral hepatitis/HIV markers (partial S8) and pre-diagnosis comorbidity/imaging workup (S9-S12) reported at or after S8 were retained without leaking.",
+    "flags": {
+      "empty": false,
+      "too_thin": false,
+      "leak_terms": {},
+      "proof_kept": [],
+      "proof_partly_kept": [
+        8
+      ],
+      "kept_after_dx": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "meaning_risk": [
+        8
+      ],
+      "figure_refs": [],
+      "labels_without_reasoning": []
+    }
+  },
+  "source": {
+    "case_text": "A 43-year-old man, a resident of Uttar Pradesh, driver by occupation, a smoker for 25 years, and occasional alcohol consumer, having a previous history of dengue fever six years back, known patient of diabetes mellitus, presented with a history of acute onset intermittent, high-grade fever associated with chills during the last seven days followed by mild to moderate epigastric pain and two episodes of gum bleeding. He also noticed yellowish discoloration of eyes for three to four days, and throat pain for two days. On examination, the patient was hemodynamically stable with a random blood sugar of 180 mg/dL and had multiple ecchymoses over the arm and abdomen, icterus, and multiple creamy white patches over the tongue, posterior oro-pharyngeal wall and palate (Figures 2A, 2B). Tenderness was noted on the right hypochondriac region; on respiratory system examination, the patient had inspiratory crackles over bilateral infra-axillary and infra-scapular areas. The rest of the systemic examination was unremarkable.\nBaseline blood investigation showed hematocrit of 39.7%, thrombocytopenia of 19,000/mm3, and total leukocyte count of 6,700/mm3; liver function test showed total bilirubin of 3.56 mg/dL, direct bilirubin of 2.00 mg/dL, SGPT of 450 Units/liter and SGOT of 633 Units/liter, with alkaline phosphatase of 559 Units/liter. The renal function test was within normal limits. A tropical fever workup came positive for dengue NS1 (ELISA method), and viral markers (anti-HCV, anti-HIV I/II, and HBsAg) were non-reactive. Serum HBA1C level was 10%. Fundoscopy showed no evidence of hypertensive or diabetic retinopathy, and urine routine microscopy showed no evidence of proteinuria. Abdominal ultrasonography showed grade II fatty liver with coarse liver echotexture without any sign of portal hypertension or dilatation of biliary radicle. Upper gastrointestinal endoscopy showed evidence of oro-pharyngeal candidiasis but not esophageal involvement or any varices there.\nThe patient improved with conservative management and transfusion of random donor platelets. Oral thrush improved with nystatin suspension, 4 mL four times a day. Over the next two weeks, the patient reported a complete resolution of throat pain. Blood glucose was optimized using subcutaneous regular insulin (10U three times a day) in the outpatient setting.",
+    "n_sentences": 16,
+    "captions": [
+      "Oro-pharyngeal candidiasis and purpuric spots over abdomen. Case 2 has similar lesions over the dorsum of the tongue and post pharynx.",
+      "Oro-pharyngeal candidiasis and purpuric spots over abdomen. Erythematous skin rashes all over the body. Abdomen shown)."
+    ]
+  }
+}

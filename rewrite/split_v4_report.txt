@@ -1,0 +1,52 @@
+Train/test split v4 (from rewrite/split.csv, SEED=20261202, grouped by article_id)
+  train:  933 cases | test:  244 cases | total 1177
+  usable cases: 1088 (train 844, test 244)
+  moves: stay 1141, test->train 17, train->test 19
+  known_disease cases in test: 15
+  train cases used in exp1 prompt tests (never moved to test): 180
+
+Checks:
+  ok  no article in both splits
+  ok  every test case is usable (valid v4, non-empty, case_presentation >= 3)
+  ok  every test case has a main label in group A or B
+  ok  no exp1 prompt-test case moved to test
+  ok  diseases with < 4 test cases: none
+
+disease (main label)       old test  train  test  test%
+amebiasis                         8     28     8  22.2%
+ascariasis                        5     17     5  22.7%
+Chagas disease                    5     20     5  20.0%
+chikungunya                       5     17     5  22.7%
+cutaneous leishmaniasis          10     34    11  24.4%
+cysticercosis                    15     58    15  20.5%
+dengue disease                   24     89    25  21.9%
+echinococcosis                   52    208    52  20.0%
+leprosy                          14     53    14  20.9%
+leptospirosis                    10     37    10  21.3%
+malaria                          23    101    23  18.5%
+melioidosis                       8     34     8  19.0%
+paracoccidioidomycosis            6     26     6  18.8%
+scabies                           5     21     5  19.2%
+schistosomiasis                  11     42    11  20.8%
+scrub typhus                      7     25     7  21.9%
+strongyloidiasis                  8     33     8  19.5%
+typhoid fever                     7     28     7  20.0%
+visceral leishmaniasis           15     44    15  25.4%
+Zika fever                        4     18     4  18.2%
+
+Articles added to test:
+  Zika fever: PMC8018576
+  Chagas disease: PMC7747806
+  Chagas disease: PMC9833287
+  cutaneous leishmaniasis: PMC4934146
+  schistosomiasis: PMC4782660
+  cysticercosis: PMC3892021
+  malaria: PMC9759007
+  malaria: PMC8282370
+  dengue disease: PMC4329688
+  dengue disease: PMC4958465
+  echinococcosis: PMC4634015
+  echinococcosis: PMC2526177
+  echinococcosis: PMC3664866
+  echinococcosis: PMC11342428
+  echinococcosis: PMC6745177
