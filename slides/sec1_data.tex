@@ -1,0 +1,41 @@
+% ============================================================================ 1. DATA LABELING
+\section{Data}
+
+\begin{frame}[t]{Data Labeling Pipeline: From Case Reports to 1,177 Patients}
+\centering
+\begin{tikzpicture}[
+  bx/.style={draw=blue!60!black,fill=blue!6,rounded corners=3pt,align=center,font=\fontsize{7.4}{9}\selectfont,text width=29.5mm,minimum height=18mm,inner sep=2.5pt},
+  arr/.style={-{Stealth[length=2mm]},thick,blue!60!black}, node distance=4.2mm]
+\node[bx] (a) {\textbf{1. Regex Search}\\UMLS word lists\\over MultiCaRe\\2,298 candidates};
+\node[bx,right=of a] (b) {\textbf{2. Checklists}\\WHO / EU clinical\\case definitions\\(26 diseases)};
+\node[bx,right=of b,fill=orange!10,draw=orange!70!black] (c) {\textbf{3. LLM Judge}\\Ticks criteria with\\exact quotes; code\\applies rules};
+\node[bx,right=of c,fill=green!8,draw=green!45!black] (d) {\textbf{4. Final Filter}\\Human, single-case,\\dedup, $>$20 cases\\\textbf{1,177 patients}};
+\foreach \x/\y in {a/b,b/c,c/d} \draw[arr] (\x)--(\y);
+\end{tikzpicture}
+
+\vspace{4mm}
+\begin{columns}[T]
+\begin{column}{.54\textwidth}\tx
+\capt{How the pipeline filters noise}
+\begin{itemize}
+\item \textbf{Regex} only finds mentions (``malaria was ruled out'' still matches), so hits are only candidates.
+\item \textbf{Checklist + LLM:} an LLM ticks clinical criteria with exact quotes; \textbf{code verifies every quote and decides pass/fail}.
+\item \textbf{Final filter:} keeps human, single-patient reports across \textbf{20 diseases} ($>$20 patients each).
+\end{itemize}
+\end{column}
+\begin{column}{.42\textwidth}\sm
+\capt{Final cohort (1,177 patients)}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Evidence level & Labels \\
+\midrule
+Official criteria met & 792 \\
+Lab-confirmed & 163 \\
+Author-stated diagnosis & 243 \\
+\midrule
+\textbf{Total (20 diseases)} & \textbf{1,198} \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\end{frame}

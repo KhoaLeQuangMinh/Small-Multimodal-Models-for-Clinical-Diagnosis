@@ -1,0 +1,165 @@
+{
+  "prompt_version": "rewrite-v4-sentence",
+  "prompt_sha1": "a977d2c9f771",
+  "model": "Gemini Hydrogen (High)",
+  "valid": true,
+  "accepted_errors": [],
+  "masked": [
+    "echinococcosis"
+  ],
+  "think": {
+    "core_tension": "A 38-year-old man from a rural area presents with a two-month Pancoast-type brachial plexopathy and Horner's syndrome from a left pulmonary apex lesion invading the upper thoracic vertebrae and ribs, a presentation that mimics apical lung neoplasm or granulomatous/infectious masses until serology confirms echinococcosis.",
+    "current_illness": "The current illness is a new two-month episode of left apical pulmonary and vertebral involvement causing ulnar neuropathy and Horner's syndrome in a patient previously treated for spinal hydatid disease; S9 is the diagnosis point because it reports positive hydatid serology for this presentation.",
+    "leak_check": "The kept text provides demographics, rural origin, two-month neurological symptoms, hand muscle atrophy, Horner's syndrome, and a T1-hypointense, T2-hyperintense apical lesion with a hypointense rim invading T1-T2 vertebrae and ribs, without prior hydatid history, multivesicular/grapefruit descriptors, or serology."
+  },
+  "diagnosis_point": 9,
+  "sentences": [
+    {
+      "s": 1,
+      "action": "delete_part",
+      "delete": [
+        " was followed in our department for vertebral hydatid cyst disease for 4 years"
+      ],
+      "reason": "L4: reveals prior 4-year diagnosis of vertebral hydatid cyst disease"
+    },
+    {
+      "s": 2,
+      "action": "delete_whole",
+      "delete": [],
+      "reason": "L4: describes two prior operations for thoracic and lumbar hydatid cysts"
+    },
+    {
+      "s": 3,
+      "action": "keep",
+      "delete": [],
+      "reason": "KEEP: two-month history of radiating cervical and shoulder pain"
+    },
+    {
+      "s": 4,
+      "action": "keep",
+      "delete": [],
+      "reason": "KEEP: motor weakness and intrinsic hand muscle atrophy on exam"
+    },
+    {
+      "s": 5,
+      "action": "keep",
+      "delete": [],
+      "reason": "KEEP: left Horner's syndrome on physical examination"
+    },
+    {
+      "s": 6,
+      "action": "delete_part",
+      "delete": [
+        "multi vesicular "
+      ],
+      "reason": "L6: multivesicular morphology points to hydatid daughter vesicles"
+    },
+    {
+      "s": 7,
+      "action": "delete_part",
+      "delete": [
+        " with a \"bunch of grapefruit\" appearance"
+      ],
+      "reason": "L6: bunch of grapefruit sign is a pathognomonic descriptor for hydatid cysts"
+    },
+    {
+      "s": 8,
+      "action": "keep",
+      "delete": [],
+      "reason": "KEEP: MRI finding of vertebral and rib invasion"
+    },
+    {
+      "s": 9,
+      "action": "delete_whole",
+      "delete": [],
+      "reason": "L2: positive serologic test confirming hydatid cyst"
+    },
+    {
+      "s": 10,
+      "action": "delete_whole",
+      "delete": [],
+      "reason": "L3: surgical management via thoracotomy after diagnosis"
+    },
+    {
+      "s": 11,
+      "action": "delete_whole",
+      "delete": [],
+      "reason": "L3: postoperative course and adjuvant albendazole therapy"
+    }
+  ],
+  "kept_sentences": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "diagnostic_reasoning": [
+    {
+      "disease": "echinococcosis",
+      "summary": "Rural residence and four-year history of vertebral hydatid cyst disease",
+      "s": 1,
+      "quote": "coming from a rural area was followed in our department for vertebral hydatid cyst disease for 4 years"
+    },
+    {
+      "disease": "echinococcosis",
+      "summary": "Prior surgeries for thoracic and lumbar hydatid cysts",
+      "s": 2,
+      "quote": "operated twice for thoracic and lumbar hydatid cyst"
+    },
+    {
+      "disease": "echinococcosis",
+      "summary": "Multivesicular apical lesion with T2-hypointense rim and bunch of grapefruit appearance on MRI",
+      "s": 7,
+      "quote": "hyperintense on T2 weighted images and delineated by a hypointense rim with a \"bunch of grapefruit\" appearance"
+    },
+    {
+      "disease": "echinococcosis",
+      "summary": "Positive serologic test for hydatid cyst",
+      "s": 9,
+      "quote": "Serologic test results for hydatid cyst were positive."
+    }
+  ],
+  "alternatives_mentioned": [],
+  "final_diagnosis": "echinococcosis",
+  "caption_prompts": [
+    {
+      "c": 1,
+      "use": "presentation",
+      "keep": true
+    },
+    {
+      "c": 2,
+      "use": "after_diagnosis",
+      "keep": false
+    },
+    {
+      "c": 3,
+      "use": "presentation",
+      "keep": false
+    }
+  ],
+  "rubric": {
+    "case_presentation": 4,
+    "differential_diagnosis": "No",
+    "integrative_reasoning": 3,
+    "transparency": 2,
+    "final_diagnosis_stated": "Yes"
+  },
+  "note": "Known-disease case with prior spinal hydatid cysts masked (L4); C3 shows pre-diagnosis MRI ('presentation') but cannot be kept because it explicitly names 'hydatid cysts'.",
+  "flags": {
+    "empty": false,
+    "too_thin": false,
+    "leak_terms": {},
+    "proof_kept": [],
+    "proof_partly_kept": [],
+    "kept_after_dx": [],
+    "meaning_risk": [
+      1
+    ],
+    "figure_refs": [],
+    "labels_without_reasoning": []
+  }
+}

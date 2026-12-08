@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.97\textwidth, height=5.6cm, bar width=3.2pt, ytick=data,
+  symbolic y coords={echinococcosis,malaria,dengue,cysticercosis,leprosy,visceral leish.,leptospirosis,melioidosis,schistosomiasis,strongyloidiasis,cutaneous leish.,paracoccidioid.,scrub typhus,amebiasis,typhoid fever,chikungunya,Chagas disease,scabies,ascariasis,Zika fever}, y dir=reverse, enlarge y limits=0.04, ymajorgrids=false, xmajorgrids,
+  yticklabel style={font=\fontsize{6}{7}\selectfont}, xticklabel style={font=\fontsize{6}{7}\selectfont},
+  tick align=outside, axis line style={gray}, major grid style={gray!25},
+  nodes near coords, nodes near coords align={horizontal}, every node near coord/.append style={font=\fontsize{6}{7}\selectfont},
+  xlabel={teacher traces used for training (603 in total)}, xlabel style={font=\fontsize{6.5}{7.5}\selectfont}, xmin=0, xmax=175]
+\addplot[fill=blue!55!black,draw=none] coordinates {(151,{echinococcosis}) (54,{malaria}) (50,{dengue}) (42,{cysticercosis}) (38,{leprosy}) (35,{visceral leish.}) (27,{leptospirosis}) (27,{melioidosis}) (25,{schistosomiasis}) (23,{strongyloidiasis}) (21,{cutaneous leish.}) (19,{paracoccidioid.}) (17,{scrub typhus}) (17,{amebiasis}) (12,{typhoid fever}) (12,{chikungunya}) (11,{Chagas disease}) (10,{scabies}) (8,{ascariasis}) (4,{Zika fever})};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+                  study, protocol, background prose
+
+
+Return ONLY this JSON object, no prose, no markdown fences:
+{
+  "case_id": "<as given>",
+  "patient": {"species": "human|animal|unclear",
+              "text_type":
+                  "one_patient|several_patients|partial|not_a_case"},
+  "diseases": [
+    {"disease": "<name as given>",
+     "role": "main|secondary|none",
+     "items": [{"id": "<item id>", "status":
+         "met|not_met|not_mentioned",
+                "ref": "<S# or C#, or empty>", "quote": "<exact text,
+                    or empty>"}],
+     "note": "<or empty>"}
+  ]
+}
+"diseases" has exactly one entry, for the disease given, and every
+    item id of its checklist appears
+exactly once.

@@ -1,0 +1,63 @@
+% ============================================================================ 7. FINE-TUNING: TEACHER & DATA
+\section{Teacher \& Data}
+
+\begin{frame}[t]{Fine-Tuning Reasoning: The Teacher Prompt}
+\tx
+To teach Qwen3-1.7B \emph{how to reason} with retrieved evidence, we use a stronger teacher (\textbf{Gemini Hydrogen High}) on the 694 usable training cases (same masked vignette + final RAG context, no web, no gold label).
+
+\vspace{2.5mm}
+\textbf{Only difference from the student prompt:} 5 extra \texttt{TEACHER} lines added to P2 (removed during student training):
+
+\vspace{2mm}
+\fbox{\parbox{0.97\linewidth}{\ttfamily\fontsize{6.8}{8.4}\selectfont
+\textbf{+ YOUR REPLY IS A TEACHING EXAMPLE}\\
++ - A smaller model will learn to reason from your reply, so show the steps a careful physician would take for this patient.\\
++ - Copy every quote character for character from the one line you cite. Keep a negation that belongs to the fact ("no fever", not "fever").\\
++ - Use the retrieved context only where it fits this patient. Similar patients and reference notes can point to the wrong disease; if they do not fit, reason from the case.\\
++ - Use [OWN] only for general medical reasoning. When a specific fact (a criterion, a typical finding, a test) is shown in the context, cite it from there.\\
++ - In the candidates, if a finding of this patient separates C1 from C2 and C3, name it. Do not stretch a weak finding into a separating one.
+}}
+\end{frame}
+
+\begin{frame}[t]{Evaluating the Teacher Output}
+\tx
+We score all 694 teacher replies with the same frozen \genm{Generation} and \ragm{Use-of-RAG} metrics, giving a direct reference for the student.
+
+\vspace{3mm}
+\begin{columns}[T]
+\begin{column}{.48\textwidth}\sm
+\capt{Teacher scores (Gemini Hydrogen High, 694 cases)}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Metric & Teacher \\
+\midrule
+\genm{Macro-F1} & \textbf{0.84} \\
+\genm{Top-1 / Top-3} & 87\% / 95\% \\
+\genm{Format failures} & \textbf{0\%} \\
+\midrule
+\ragm{Real citations (Case \& RAG)} & \textbf{100\%} \\
+\ragm{Cit.\ from RAG} / \ownm{[OWN] share} & 64\% / 16\% \\
+\ragm{Followed wrong context} & \textbf{7\%} (25 / 338) \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{.50\textwidth}\tx
+\capt{Filtering 694 $\to$ 603 training traces}
+\begin{itemize}
+\item \textbf{High citation fidelity:} 8,656 of 8,675 quotes verified as exact or close matches; only 5 traces had \ownm{[OWN]} above 30\%.
+\item \textbf{90 wrong traces removed:} 58 where the true disease was absent from retrieved context, and 32 where it was present in context but not chosen.
+\item \textbf{1 leak removed:} one case referenced another case in the same batch.
+\item \textbf{Kept:} \textbf{603 correct traces} for LoRA fine-tuning.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{Final Training Data: 603 Teacher Traces Across 20 Diseases}
+\centering
+\input{artifacts/chart_603.tex}
+
+\vspace{0.5mm}
+\sm
+694 usable train cases $-$ 90 wrong $-$ 1 leaked = \textbf{603 training traces}. Echinococcosis is a quarter of the traces (151), while rare diseases have very few examples (Zika 4, ascariasis 8, scabies 10, Chagas 11).
+\end{frame}

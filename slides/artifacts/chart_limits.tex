@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.78\textwidth, height=4.9cm, bar width=8pt, ytick=data,
+  symbolic y coords={No RAG,Random patients (L1),BM25 (B1),Best retriever (L3),3 cards by vote (N2),Patients + cards (N4),True-disease patients (L2)}, y dir=reverse, enlarge y limits=0.04, ymajorgrids=false, xmajorgrids,
+  yticklabel style={font=\fontsize{6}{7}\selectfont}, xticklabel style={font=\fontsize{6}{7}\selectfont},
+  tick align=outside, axis line style={gray}, major grid style={gray!25},
+  nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\pgfplotspointmeta}}, point meta=rawx, nodes near coords align={horizontal}, every node near coord/.append style={font=\fontsize{7}{8}\selectfont},
+  xlabel={validation macro-F1, mean of Qwen3-1.7B and MedPsy-1.7B (thinking on)}, xlabel style={font=\fontsize{6.5}{7.5}\selectfont}, xmin=0, xmax=0.9]
+\addplot[fill=blue!55!black,draw=none,bar shift=0pt] coordinates {(0.27,{No RAG}) (0.22,{Random patients (L1)}) (0.41,{BM25 (B1)}) (0.44,{Best retriever (L3)}) (0.39,{3 cards by vote (N2)}) (0.50,{Patients + cards (N4)}) (0.75,{True-disease patients (L2)})};
+\addplot[fill=orange!90!black,draw=none,bar shift=0pt] coordinates {(0.50,{Patients + cards (N4)})};
+\end{axis}
+\end{tikzpicture}

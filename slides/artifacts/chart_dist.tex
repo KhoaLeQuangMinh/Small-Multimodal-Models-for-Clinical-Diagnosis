@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, width=0.97\textwidth, height=5.6cm, bar width=3.2pt, ytick=data,
+  symbolic y coords={echinococcosis,malaria,dengue,cysticercosis,leprosy,visceral leish.,schistosomiasis,leptospirosis,melioidosis,cutaneous leish.,strongyloidiasis,typhoid fever,amebiasis,scrub typhus,paracoccidioid.,chikungunya,ascariasis,scabies,Chagas disease,Zika fever}, y dir=reverse, enlarge y limits=0.04, ymajorgrids=false, xmajorgrids,
+  yticklabel style={font=\fontsize{6}{7}\selectfont}, xticklabel style={font=\fontsize{6}{7}\selectfont},
+  tick align=outside, axis line style={gray}, major grid style={gray!25},
+  legend style={at={(0.97,0.06)},anchor=south east,font=\fontsize{6.5}{7.5}\selectfont,draw=none,fill=white,fill opacity=0.8},
+  xlabel={usable patients (a patient with two gold diseases counts under both)}, xlabel style={font=\fontsize{6.5}{7.5}\selectfont}]
+\addplot[fill=blue!55!black,draw=none] coordinates {(157,{echinococcosis}) (74,{malaria}) (62,{dengue}) (44,{cysticercosis}) (43,{leprosy}) (36,{visceral leish.}) (33,{schistosomiasis}) (29,{leptospirosis}) (28,{melioidosis}) (25,{cutaneous leish.}) (26,{strongyloidiasis}) (23,{typhoid fever}) (21,{amebiasis}) (21,{scrub typhus}) (21,{paracoccidioid.}) (14,{chikungunya}) (13,{ascariasis}) (12,{scabies}) (11,{Chagas disease}) (6,{Zika fever})};
+\addlegendentry{train}
+\addplot[fill=orange!90!black,draw=none] coordinates {(34,{echinococcosis}) (16,{malaria}) (13,{dengue}) (10,{cysticercosis}) (9,{leprosy}) (7,{visceral leish.}) (7,{schistosomiasis}) (6,{leptospirosis}) (6,{melioidosis}) (5,{cutaneous leish.}) (6,{strongyloidiasis}) (5,{typhoid fever}) (5,{amebiasis}) (4,{scrub typhus}) (4,{paracoccidioid.}) (3,{chikungunya}) (3,{ascariasis}) (3,{scabies}) (2,{Chagas disease}) (3,{Zika fever})};
+\addlegendentry{validation}
+\addplot[fill=green!45!black,draw=none] coordinates {(52,{echinococcosis}) (24,{malaria}) (25,{dengue}) (15,{cysticercosis}) (14,{leprosy}) (15,{visceral leish.}) (11,{schistosomiasis}) (10,{leptospirosis}) (8,{melioidosis}) (11,{cutaneous leish.}) (8,{strongyloidiasis}) (7,{typhoid fever}) (8,{amebiasis}) (7,{scrub typhus}) (6,{paracoccidioid.}) (5,{chikungunya}) (5,{ascariasis}) (5,{scabies}) (5,{Chagas disease}) (4,{Zika fever})};
+\addlegendentry{test}
+\end{axis}
+\end{tikzpicture}

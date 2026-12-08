@@ -1,0 +1,73 @@
+% Weekly progress report (Beamer, Frankfurt theme).
+% Build from this folder:
+%     xelatex weekly_report.tex   (run twice for frame numbers)
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Frankfurt}
+\usecolortheme{default}
+\usefonttheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=6mm,text margin right=6mm}
+\setbeamerfont{frametitle}{size=\normalsize}
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \@tempdima=\textwidth \advance\@tempdima by\beamer@leftmargin \advance\@tempdima by\beamer@rightmargin
+  \begin{beamercolorbox}[sep=0.14cm,left,wd=\the\@tempdima]{frametitle}
+    \usebeamerfont{frametitle}\vbox{}\vskip-1ex\strut\insertframetitle\strut\par\vskip-1.2ex
+  \end{beamercolorbox}\vspace{-0.5mm}}
+\makeatother
+\setbeamertemplate{footline}{\hfill{\fontsize{7}{8}\selectfont\color{gray}\insertframenumber\,/\,\inserttotalframenumber}\hspace{4mm}\vspace{2mm}}
+
+\usepackage{fontspec}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[normalem]{ulem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\setlength{\tabcolsep}{4pt}
+
+% Consistent colors for metric groups across the entire deck
+\definecolor{genCol}{RGB}{25,85,180}
+\definecolor{ragCol}{RGB}{0,128,110}
+\definecolor{ownCol}{RGB}{200,95,0}
+\definecolor{retCol}{RGB}{115,55,165}
+
+\newcommand{\genm}[1]{\textcolor{genCol}{\textbf{#1}}}
+\newcommand{\ragm}[1]{\textcolor{ragCol}{\textbf{#1}}}
+\newcommand{\ownm}[1]{\textcolor{ownCol}{\textbf{#1}}}
+\newcommand{\retm}[1]{\textcolor{retCol}{\textbf{#1}}}
+
+\newcommand{\tx}{\fontsize{8.3}{10.6}\selectfont}
+\newcommand{\sm}{\fontsize{7.4}{9.2}\selectfont}
+\newcommand{\xs}{\fontsize{6.6}{8.0}\selectfont}
+\newcommand{\capt}[1]{{\fontsize{8}{9.5}\selectfont\bfseries\color{structure}#1}\par\vspace{1mm}}
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{itemize items}[circle]
+
+\title{Small Language Models for Tropical Disease Diagnosis}
+\subtitle{Weekly Progress Update}
+\author{Members: [fill later]}
+\date{8 December 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\input{sec1_data}
+\input{sec2_masking}
+\input{sec3_split}
+\input{sec5_prompts}
+\input{sec4_metrics}
+\input{sec6_rag}
+\input{sec7_teacher}
+\input{sec8_finetune}
+\input{sec9_test}
+
+\end{document}

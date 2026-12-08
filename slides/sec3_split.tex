@@ -1,0 +1,45 @@
+% ============================================================================ 3. SPLIT
+\section{Split}
+
+\begin{frame}[t]{Dataset Split: Locked by Article}
+\centering
+\tx
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Split & Patients & Usable & Articles & Evidence (Official / Lab / Author) & Median words \\
+\midrule
+Train & 783 & 694 & 664 & 409 / 82 / 203 & 222 \\
+Validation & 150 & 150 & 148 & 128 / 22 / 0 & 240 \\
+Test & 244 & 244 & 226 & 200 / 44 / 0 & 222 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4.5mm}
+\begin{columns}[T]
+\begin{column}{.48\textwidth}\tx
+\capt{Leak-free split rules}
+\begin{itemize}
+\item \textbf{Split by article:} no paper appears in two splits, preventing retrieval leakage.
+\item \textbf{Clean evaluation:} validation and test only use usable primary cases with official or lab proof.
+\item \textbf{Class imbalance:} echinococcosis is $\sim$25\% of cases; rare diseases (Zika, Chagas, scabies, ascariasis) have only 2 to 3 val cases each.
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}\tx
+\capt{Role of each split}
+\begin{itemize}
+\item \textbf{Train (783):} retrieval library; the 694 usable cases generate teacher traces.
+\item \textbf{Validation (150):} used for all design choices (prompt, RAG setup, checkpoint).
+\item \textbf{Test (244):} locked and evaluated \textbf{once} at the very end.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{Disease Distribution Across Splits}
+\centering
+\input{artifacts/chart_dist.tex}
+
+\vspace{0.5mm}
+\sm
+Echinococcosis makes up about a quarter of the dataset, while rare diseases (Zika, Chagas, scabies, ascariasis) have very few cases. Because \genm{Macro-F1} weights all 20 diseases equally, performance on these rare diseases strongly affects the score.
+\end{frame}

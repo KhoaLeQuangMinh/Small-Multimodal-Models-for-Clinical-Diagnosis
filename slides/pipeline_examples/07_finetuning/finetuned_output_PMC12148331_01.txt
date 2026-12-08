@@ -1,0 +1,14 @@
+Reasoning for the case:
+R1. [CASE->S1: "living in Sao Paulo, Brazil, and working as a marble and tile setter in the construction industry"] Occupational exposure to contaminated water and soil in a tropical region.
+R2. [CASE->S2: "exposure to floodwater and ingestion of contaminated water 10 days prior to symptom onset"] Recent freshwater exposure 10 days before onset.
+R3. [CASE->S1: "acute, diffuse abdominal pain, arterial hypotension, and jaundice"] Acute systemic illness with diffuse abdominal pain, hypotension, and jaundice.
+R4. [CASE->S3: "pneumoperitoneum near the gallbladder and bile ducts"] Pneumoperitoneum on CT near the gallbladder and bile ducts.
+R5. [CASE->S4: "no gastroduodenal perforation was observed"] Cholecystectomy did not reveal a perforated duodenum.
+R6. [CASE->S5: "jaundice, acute renal failure requiring hemodialysis, and alveolar hemorrhage necessitating orotracheal intubation"] Severe systemic toxicity with jaundice, acute renal failure, and alveolar hemorrhage.
+R7. [T1->S1: "recurrent abdominal pain aggravated by ingestion, obstructive jaundice, lower limbs edema and abdominal distention"] The similar past patient with echinococcosis also presented with recurrent abdominal pain, jaundice, and edema.
+R8. [T1->S11: "moderate ascites, increased gastrointestinal wall thickness, moderate generalized dilation of intra hepatic ducts, common bile duct and common hepatic duct with heterogeneous intraluminal filling defects and a 5.4x4cm-cystic lesion in right liver lobe adjacent to the scar of previous surgery"] The similar past patient with echinococcosis had a large right hepatic cystic lesion with intraluminal filling defects and portal hypertension.
+Candidates:
+C1. leptospirosis: explains R1 to R8. [G3->S1: "fever, headache, chills, myalgia, vomiting, nausea, diarrhoea, abdominal pain, conjunctival suffusion, renal insufficiency, jaundice, respiratory insufficiency, meningitis, rash"] [OWN] Leptospirosis is endemic in Brazil and causes acute jaundice, hypotension, pneumoperitoneum, and alveolar hemorrhage, and the combination of floodwater exposure, jaundice, hypotension, pneumoperitoneum, and alveolar hemorrhage separates it from echinococcosis and ascariasis.
+C2. echinococcosis: explains R1, R2, R3, R4, R5, and R6; does not explain R7 or R8. [G1->S2: "Imaging shows a lesion typical of echinococcosis"] [OWN] Although echinococcosis can cause jaundice and pneumoperitoneum, it typically presents with a large hepatic cyst rather than acute jaundice, hypotension, and alveolar hemorrhage, and no cystic lesion was identified on CT.
+C3. ascariasis: explains R1, R2, R3, R4, and R6; does not explain R5 or R7. [G2->S1: "abdominal discomfort and/or pain"] [OWN] Ascariasis can cause abdominal pain and jaundice, but it does not cause pneumoperitoneum, alveolar hemorrhage, or a large cystic lesion in the liver.
+Final diagnosis: leptospirosis

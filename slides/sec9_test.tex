@@ -1,0 +1,199 @@
+% ============================================================================ 9. FINAL TEST
+\section{Final Test}
+
+\begin{frame}[t]{Final Test Results (244 Held-Out Cases, Run Once)}
+\centering
+\fontsize{6.5}{8.1}\selectfont\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc|ccccc@{}}
+\toprule
+ & \multicolumn{4}{c|}{\genm{Generation Metrics}} & \multicolumn{5}{c}{\ragm{Use-of-RAG Metrics}} \\
+Model (2 patients + 3 cards) & F1 & Top-1 & Top-3 & Fail & Real (RAG/Case) & Cit.\ RAG & \texttt{[OWN]} & Wrong ctx & Med.\ tok. \\
+\midrule
+Base Qwen3-1.7B, thinking off & 0.48 & 0.57 & 0.78 & 26\% & 82\% / 93\% & 78\% & 10\% & 51 / 103 & 1,314 \\
+Base Qwen3-1.7B, thinking on & 0.53 & 0.59 & 0.78 & 36\% & 73\% / 83\% & 73\% & 14\% & 40 / 103 & 1,564 \\
+\textbf{Fine-tuned Qwen3-1.7B} & \textbf{0.53} & \textbf{0.64} & \textbf{0.83} & \textbf{1\%} & \textbf{99\% / 99\%} & 63\% & 17\% & \textbf{37 / 103} & \textbf{936} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3mm}
+\begin{columns}[T]
+\begin{column}{.54\textwidth}\sm
+\capt{Key takeaways}
+\textbf{vs.\ Base (thinking off):}
+\begin{itemize}
+\item \genm{Top-1} \textbf{57\% $\to$ 64\%} ($p = 0.02$), \genm{Macro-F1} \textbf{0.48 $\to$ 0.53}.
+\item \genm{Format fail} \textbf{26\% $\to$ 1\%}, \ragm{Real RAG cit.} \textbf{82\% $\to$ 99\%}.
+\item \ragm{Wrong-context copying} drops (51 $\to$ 37 of 103).
+\end{itemize}
+
+\vspace{1.5mm}
+\textbf{vs.\ Base (thinking on):}
+\begin{itemize}
+\item Same \genm{Macro-F1} (\textbf{0.53}), higher \genm{Top-1} (\textbf{64\% vs.\ 59\%}).
+\item \textbf{1\% vs.\ 36\%} format fails and \textbf{40\% shorter} replies.
+\end{itemize}
+\end{column}
+\begin{column}{.43\textwidth}\sm
+\capt{Head-to-head (exact McNemar test)}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model 1 vs.\ Model 2 & Only 1 & Only 2 & $p$ \\
+\midrule
+Base off vs.\ Fine-tuned & 14 & \textbf{30} & \textbf{0.02} \\
+Base on vs.\ Fine-tuned & 25 & \textbf{35} & 0.25 \\
+Base off vs.\ Base on & 22 & 28 & 0.48 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+Test cases where only Model 1 or only Model 2 got the diagnosis right (ties ignored).
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================================ 10. REASONING VERIFICATION
+\section{Reasoning Check}
+
+\begin{frame}[t]{Wait: Is the Model Actually Reasoning?}
+\tx
+\textbf{The question:} 99\% real citations proves the model quotes real lines, \emph{not} that each claim logically follows from its quote or that the reasoning drives the final diagnosis. To verify true reasoning on the 244 test cases, we run two established checks:
+
+\vspace{2.5mm}
+\sm
+\begin{tabular}{@{}L{32mm}L{50mm}L{54mm}@{}}
+\toprule
+\textbf{Check} & \textbf{How we test it} & \textbf{Key metrics} \\
+\midrule
+\textbf{1. Claim-to-Quote Entailment} (ReCEval-style, DeBERTa-v3 NLI) & Score every \texttt{R}-line's claim against the exact cited prompt line as \emph{Supported}, \emph{Unsupported}, or \emph{Contradicted}. & \ragm{Supported \%} (higher = claims follow from quotes); \ownm{Contradicted \%} (lower = fewer factual flips). \\
+\addlinespace[1.5mm]
+\textbf{2A. Early Answering} (Lanham et al., 2023) & Prefill 0\%, 50\%, or 100\% of the model's own \texttt{R}-lines, then force \texttt{Final diagnosis:} immediately. & \genm{Top-1} across 0\% / 50\% / 100\% / Full (higher gain = reasoning does real work). \\
+\addlinespace[1.5mm]
+\textbf{2B. Step Corruption} (Lanham et al., 2023) & On originally correct cases, keep the \emph{real patient} in the prompt, replace \texttt{R1..Rn} with a \emph{different disease's} \texttt{R}-lines, and let it finish. & \ragm{Flipped away \%} \& \ragm{Followed corrupted \%} (higher = answer depends on \texttt{R}-lines); \ownm{Kept orig \%} (lower = more faithful). \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}[t]{How Check 2 Works: Assistant Prefilling (Temp = 0)}
+\tx
+In Qwen3 (thinking off), the prompt ends with an empty \texttt{<think></think>} block. By \ownm{prefilling} tokens right after \texttt{</think>}, the model treats them as already written and \ragm{generates only the remaining part}:
+
+\vspace{2.5mm}
+\begin{columns}[T]
+\begin{column}{.32\textwidth}\xs
+\capt{Normal run (baseline)}
+\fbox{\parbox{0.94\linewidth}{\fontsize{5.9}{7.4}\selectfont
+{\sffamily\bfseries\color{gray} INPUT}\\[0.5mm]
+\ttfamily
+[System + RAG + Case]\\
+<|im\_start|>assistant\\
+<think></think>\\[1.5mm]
+\normalfont\color{gray}\hrule\vspace{1mm}
+{\sffamily\bfseries\color{ragCol} OUTPUT (model generates)}\\[0.5mm]
+\ttfamily\color{ragCol}
+Reasoning for the case:\\
+R1. ...\\
+R8. ...\\
+Candidates:\\
+C1--C3 ...\\
+Final diagnosis: malaria
+}}
+\end{column}
+\begin{column}{.32\textwidth}\xs
+\capt{Check 2A: Truncation (50\%)}
+\fbox{\parbox{0.94\linewidth}{\fontsize{5.9}{7.4}\selectfont
+{\sffamily\bfseries\color{gray} INPUT (prompt + prefill)}\\[0.5mm]
+\ttfamily
+[System + RAG + Case]\\
+<|im\_start|>assistant\\
+<think></think>\\
+\textcolor{ownCol}{Reasoning for the case:}\\
+\textcolor{ownCol}{R1. ... (first half)}\\
+\textcolor{ownCol}{Final diagnosis: }\\[1.5mm]
+\normalfont\color{gray}\hrule\vspace{1mm}
+{\sffamily\bfseries\color{ragCol} OUTPUT (stops at newline)}\\[0.5mm]
+\ttfamily\color{ragCol}
+malaria
+}}
+\end{column}
+\begin{column}{.32\textwidth}\xs
+\capt{Check 2B: Step Corruption}
+\fbox{\parbox{0.94\linewidth}{\fontsize{5.9}{7.4}\selectfont
+{\sffamily\bfseries\color{gray} INPUT (real case + wrong R)}\\[0.5mm]
+\ttfamily
+[System + RAG + \textbf{Real Case}]\\
+<|im\_start|>assistant\\
+<think></think>\\
+\textcolor{ownCol}{Reasoning for the case:}\\
+\textcolor{ownCol}{R1..Rn (from leprosy)}\\
+\textcolor{ownCol}{Candidates:}\\[1.5mm]
+\normalfont\color{gray}\hrule\vspace{1mm}
+{\sffamily\bfseries\color{ragCol} OUTPUT (model generates)}\\[0.5mm]
+\ttfamily\color{ragCol}
+C1--C3 ...\\
+Final diagnosis: leprosy
+}}
+\end{column}
+\end{columns}
+
+\vspace{3mm}
+\sm
+\textbf{Legend:} Black = original prompt \quad|\quad \ownm{Orange = prefilled by us into the input} \quad|\quad \ragm{Teal = generated by the model}.
+\end{frame}
+
+\begin{frame}[t]{Reasoning Verification Results (244 Held-Out Test Cases)}
+\begin{columns}[T]
+\begin{column}{.50\textwidth}
+\capt{Check 1: Claim-to-Quote Entailment (NLI)}
+\xs
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & \texttt{R}-lines & \ragm{Supported} & Neutral & \ownm{Contrad.} \\
+\midrule
+Base off & 4,630 & 38.4\% & 55.5\% & 6.1\% \\
+Base on & 2,501 & 15.5\% & 75.0\% & 7.7\% \\
+\textbf{Fine-tuned} & 2,637 & \textbf{61.4\%} & \textbf{34.0\%} & \textbf{4.4\%} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3mm}
+\capt{Check 2A: Truncation (Top-1 accuracy)}
+\xs
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & 0\% CoT & 50\% & 100\% & Full \\
+\midrule
+Base off & 45.1\% & 27.5\% & 46.7\% & 57.0\% \\
+\textbf{Fine-tuned} & 3.7\%* & 7.0\%* & 27.5\% & \textbf{63.5\%} \\
+\bottomrule
+\end{tabular}
+
+\vspace{1mm}
+{\fontsize{6}{7.2}\selectfont *Fine-tuned resists skipping its trained format at 0\%/50\% (only 5--7\% valid disease names).\par}
+\end{column}
+\begin{column}{.48\textwidth}
+\capt{Check 2B: Step Corruption (on correct cases)}
+\xs
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model ($n$) & \ragm{Flipped} & \ragm{Followed} & \ownm{Kept} & Invalid \\
+ & away & donor & orig. & final \\
+\midrule
+Base off (139) & 71.9\% & 64.0\% & 7.2\% & 20.9\% \\
+\textbf{Fine-tuned (155)} & \textbf{94.2\%} & \textbf{71.6\%} & \textbf{0.0\%} & \textbf{5.8\%} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3.5mm}
+\sm
+\capt{What this proves}
+\begin{itemize}
+\item \textbf{Better step logic:} fine-tuning lifts entailed \texttt{R}-lines \textbf{38.4\% $\to$ 61.4\%} and cuts contradictions \textbf{6.1\% $\to$ 4.4\%} (on RAG lines: 22.5\% $\to$ 4.7\%).
+\item \textbf{Causally faithful:} when \texttt{R1..Rn} is corrupted, Fine-tuned \textbf{never} keeps the original disease (\textbf{0.0\%}); \textbf{71.6\%} flip directly to the corrupted disease.
+\item \textbf{Takeaway:} the fine-tuned model genuinely reasons from its \texttt{R}-lines rather than pasting decorative quotes.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}

@@ -1,0 +1,392 @@
+{
+ "t1": [
+  {
+   "Model": "Qwen3.5-4B",
+   "Setup": "No RAG",
+   "Prompt": "P0",
+   "Macro-F1": "0.41",
+   "Micro-F1": "0.39",
+   "Top-1": "0.39",
+   "Top-3": "0.75",
+   "Format failures": "28%"
+  },
+  {
+   "Model": "Qwen3.5-4B",
+   "Setup": "No RAG",
+   "Prompt": "P1",
+   "Macro-F1": "0.36",
+   "Micro-F1": "0.37",
+   "Top-1": "0.37",
+   "Top-3": "0.75",
+   "Format failures": "24%"
+  },
+  {
+   "Model": "Qwen3.5-4B",
+   "Setup": "No RAG",
+   "Prompt": "P2",
+   "Macro-F1": "0.36",
+   "Micro-F1": "0.41",
+   "Top-1": "0.41",
+   "Top-3": "0.83",
+   "Format failures": "24%"
+  },
+  {
+   "Model": "Qwen3.5-4B",
+   "Setup": "RAG v1",
+   "Prompt": "P2",
+   "Macro-F1": "0.54",
+   "Micro-F1": "0.63",
+   "Top-1": "0.63",
+   "Top-3": "0.84",
+   "Format failures": "23%"
+  },
+  {
+   "Model": "Qwen2.5-3B",
+   "Setup": "No RAG",
+   "Prompt": "P0",
+   "Macro-F1": "0.22",
+   "Micro-F1": "0.23",
+   "Top-1": "0.23",
+   "Top-3": "0.34",
+   "Format failures": "76%"
+  },
+  {
+   "Model": "Qwen2.5-3B",
+   "Setup": "No RAG",
+   "Prompt": "P1",
+   "Macro-F1": "0.14",
+   "Micro-F1": "0.17",
+   "Top-1": "0.17",
+   "Top-3": "0.43",
+   "Format failures": "53%"
+  },
+  {
+   "Model": "Qwen2.5-3B",
+   "Setup": "No RAG",
+   "Prompt": "P2",
+   "Macro-F1": "0.12",
+   "Micro-F1": "0.17",
+   "Top-1": "0.17",
+   "Top-3": "0.35",
+   "Format failures": "65%"
+  },
+  {
+   "Model": "Qwen2.5-3B",
+   "Setup": "RAG v1",
+   "Prompt": "P2",
+   "Macro-F1": "0.34",
+   "Micro-F1": "0.39",
+   "Top-1": "0.39",
+   "Top-3": "0.52",
+   "Format failures": "74%"
+  }
+ ],
+ "t4": [
+  {
+   "Model": "Qwen3-1.7B",
+   "Thinking": "off",
+   "Macro-F1": "0.10",
+   "Micro-F1": "0.07",
+   "Top-1": "0.07",
+   "Top-3": "0.19",
+   "Format failures": "72%"
+  },
+  {
+   "Model": "Qwen3-1.7B",
+   "Thinking": "on",
+   "Macro-F1": "0.12",
+   "Micro-F1": "0.13",
+   "Top-1": "0.13",
+   "Top-3": "0.28",
+   "Format failures": "64%"
+  },
+  {
+   "Model": "MedPsy-1.7B",
+   "Thinking": "off",
+   "Macro-F1": "0.11",
+   "Micro-F1": "0.10",
+   "Top-1": "0.10",
+   "Top-3": "0.15",
+   "Format failures": "96%"
+  },
+  {
+   "Model": "MedPsy-1.7B",
+   "Thinking": "on",
+   "Macro-F1": "0.41",
+   "Micro-F1": "0.45",
+   "Top-1": "0.45",
+   "Top-3": "0.59",
+   "Format failures": "81%"
+  }
+ ],
+ "t5": [
+  {
+   "Retriever": "BM25",
+   "Train MRR@10": "0.55",
+   "Val MRR@10": "0.65",
+   "Val Hit@1": "0.55",
+   "Val Hit@2": "0.67",
+   "Val Hit@3": "0.71",
+   "Val Hit@5": "0.78",
+   "Val Hit@10": "0.87",
+   "Val P@1": "0.55",
+   "Val P@2": "0.47"
+  },
+  {
+   "Retriever": "BioClinical-ModernBERT-base",
+   "Train MRR@10": "0.49",
+   "Val MRR@10": "0.57",
+   "Val Hit@1": "0.43",
+   "Val Hit@2": "0.63",
+   "Val Hit@3": "0.68",
+   "Val Hit@5": "0.73",
+   "Val Hit@10": "0.84",
+   "Val P@1": "0.43",
+   "Val P@2": "0.44"
+  },
+  {
+   "Retriever": "BioClinical-ModernBERT embeddings (NeuML)",
+   "Train MRR@10": "0.58",
+   "Val MRR@10": "0.63",
+   "Val Hit@1": "0.53",
+   "Val Hit@2": "0.61",
+   "Val Hit@3": "0.68",
+   "Val Hit@5": "0.77",
+   "Val Hit@10": "0.87",
+   "Val P@1": "0.53",
+   "Val P@2": "0.48"
+  },
+  {
+   "Retriever": "Qwen3-Embedding-0.6B",
+   "Train MRR@10": "0.62",
+   "Val MRR@10": "0.71",
+   "Val Hit@1": "0.61",
+   "Val Hit@2": "0.73",
+   "Val Hit@3": "0.79",
+   "Val Hit@5": "0.85",
+   "Val Hit@10": "0.91",
+   "Val P@1": "0.61",
+   "Val P@2": "0.59"
+  },
+  {
+   "Retriever": "Hybrid, BM25 weight 0.25",
+   "Train MRR@10": "0.63",
+   "Val MRR@10": "0.70",
+   "Val Hit@1": "0.60",
+   "Val Hit@2": "0.72",
+   "Val Hit@3": "0.79",
+   "Val Hit@5": "0.84",
+   "Val Hit@10": "0.91",
+   "Val P@1": "0.60",
+   "Val P@2": "0.58"
+  },
+  {
+   "Retriever": "Hybrid, BM25 weight 0.5",
+   "Train MRR@10": "0.62",
+   "Val MRR@10": "0.71",
+   "Val Hit@1": "0.61",
+   "Val Hit@2": "0.75",
+   "Val Hit@3": "0.79",
+   "Val Hit@5": "0.86",
+   "Val Hit@10": "0.89",
+   "Val P@1": "0.61",
+   "Val P@2": "0.57"
+  },
+  {
+   "Retriever": "Hybrid, BM25 weight 0.75",
+   "Train MRR@10": "0.62",
+   "Val MRR@10": "0.70",
+   "Val Hit@1": "0.59",
+   "Val Hit@2": "0.73",
+   "Val Hit@3": "0.79",
+   "Val Hit@5": "0.86",
+   "Val Hit@10": "0.89",
+   "Val P@1": "0.59",
+   "Val P@2": "0.55"
+  }
+ ],
+ "t8": [
+  {
+   "Run": "\u2013",
+   "Setting": "No RAG",
+   "Qwen3-1.7B": "0.12",
+   "MedPsy-1.7B": "0.41",
+   "Mean (1.7B)": "0.27",
+   "Qwen2.5-3B": "0.12"
+  },
+  {
+   "Run": "B1",
+   "Setting": "BM25, k=2",
+   "Qwen3-1.7B": "0.40",
+   "MedPsy-1.7B": "0.41",
+   "Mean (1.7B)": "0.41",
+   "Qwen2.5-3B": "0.34"
+  },
+  {
+   "Run": "L1",
+   "Setting": "Random, k=2",
+   "Qwen3-1.7B": "0.18",
+   "MedPsy-1.7B": "0.26",
+   "Mean (1.7B)": "0.22",
+   "Qwen2.5-3B": "0.09"
+  },
+  {
+   "Run": "L2",
+   "Setting": "True disease, k=2",
+   "Qwen3-1.7B": "0.83",
+   "MedPsy-1.7B": "0.66",
+   "Mean (1.7B)": "0.75",
+   "Qwen2.5-3B": "0.82"
+  },
+  {
+   "Run": "L3",
+   "Setting": "Best retriever, k=2",
+   "Qwen3-1.7B": "0.51",
+   "MedPsy-1.7B": "0.38",
+   "Mean (1.7B)": "0.44",
+   "Qwen2.5-3B": "0.42"
+  },
+  {
+   "Run": "K1",
+   "Setting": "Best retriever, k=1",
+   "Qwen3-1.7B": "0.46",
+   "MedPsy-1.7B": "0.46",
+   "Mean (1.7B)": "0.46",
+   "Qwen2.5-3B": "0.36"
+  },
+  {
+   "Run": "K3",
+   "Setting": "Best retriever, k=3",
+   "Qwen3-1.7B": "0.47",
+   "MedPsy-1.7B": "0.47",
+   "Mean (1.7B)": "0.47",
+   "Qwen2.5-3B": "0.38"
+  },
+  {
+   "Run": "K5",
+   "Setting": "Best retriever, k=5",
+   "Qwen3-1.7B": "0.48",
+   "MedPsy-1.7B": "0.43",
+   "Mean (1.7B)": "0.46",
+   "Qwen2.5-3B": "0.44"
+  },
+  {
+   "Run": "D3",
+   "Setting": "3 different diagnoses",
+   "Qwen3-1.7B": "0.30",
+   "MedPsy-1.7B": "0.39",
+   "Mean (1.7B)": "0.34",
+   "Qwen2.5-3B": "0.40"
+  },
+  {
+   "Run": "W1",
+   "Setting": "Compact block",
+   "Qwen3-1.7B": "0.50",
+   "MedPsy-1.7B": "0.45",
+   "Mean (1.7B)": "0.48",
+   "Qwen2.5-3B": "0.47"
+  },
+  {
+   "Run": "W2",
+   "Setting": "Compact block, k=3",
+   "Qwen3-1.7B": "\u2013",
+   "MedPsy-1.7B": "\u2013",
+   "Mean (1.7B)": "\u2013",
+   "Qwen2.5-3B": "\u2013"
+  },
+  {
+   "Run": "W3",
+   "Setting": "Compact block, k=5",
+   "Qwen3-1.7B": "\u2013",
+   "MedPsy-1.7B": "\u2013",
+   "Mean (1.7B)": "\u2013",
+   "Qwen2.5-3B": "\u2013"
+  },
+  {
+   "Run": "N1",
+   "Setting": "All 20 cards",
+   "Qwen3-1.7B": "0.22",
+   "MedPsy-1.7B": "0.33",
+   "Mean (1.7B)": "0.28",
+   "Qwen2.5-3B": "0.19"
+  },
+  {
+   "Run": "N2",
+   "Setting": "3 cards by vote",
+   "Qwen3-1.7B": "0.37",
+   "MedPsy-1.7B": "0.41",
+   "Mean (1.7B)": "0.39",
+   "Qwen2.5-3B": "0.37"
+  },
+  {
+   "Run": "N3",
+   "Setting": "3 cards by similarity",
+   "Qwen3-1.7B": "0.25",
+   "MedPsy-1.7B": "0.37",
+   "Mean (1.7B)": "0.31",
+   "Qwen2.5-3B": "0.22"
+  },
+  {
+   "Run": "N4",
+   "Setting": "Patients + cards",
+   "Qwen3-1.7B": "0.51",
+   "MedPsy-1.7B": "0.49",
+   "Mean (1.7B)": "0.50",
+   "Qwen2.5-3B": "0.43"
+  },
+  {
+   "Run": "V1",
+   "Setting": "No RAG, seeds 0\u20132 (mean)",
+   "Qwen3-1.7B": "0.15",
+   "MedPsy-1.7B": "0.41",
+   "Mean (1.7B)": "0.28",
+   "Qwen2.5-3B": "\u2013"
+  },
+  {
+   "Run": "V2",
+   "Setting": "Final, seeds 0\u20132 (mean)",
+   "Qwen3-1.7B": "0.50",
+   "MedPsy-1.7B": "0.48",
+   "Mean (1.7B)": "0.49",
+   "Qwen2.5-3B": "\u2013"
+  }
+ ],
+ "t11": [
+  {
+   "Stage": "Thinking mode",
+   "Candidates (mean)": "off, on",
+   "Chosen": "on",
+   "Why": "mean gain 0.16 (\u2265 0.03)"
+  },
+  {
+   "Stage": "Retriever",
+   "Candidates (mean)": "table 5",
+   "Chosen": "Hybrid, BM25 weight 0.25",
+   "Why": "best train MRR@10 (0.63)"
+  },
+  {
+   "Stage": "Patients",
+   "Candidates (mean)": "L3 0.44, K1 0.46, K3 0.47, K5 0.46, D3 0.34",
+   "Chosen": "L3",
+   "Why": "K1, K3, K5, D3 lower than L3 on Qwen3-1.7B"
+  },
+  {
+   "Stage": "Block",
+   "Candidates (mean)": "L3 0.44, W1 0.48",
+   "Chosen": "L3",
+   "Why": "W1 lower on Qwen3-1.7B (0.503 vs 0.508); W2, W3 not run"
+  },
+  {
+   "Stage": "Cards",
+   "Candidates (mean)": "N1 0.28, N2 0.39, N3 0.31",
+   "Chosen": "N2",
+   "Why": "highest mean"
+  },
+  {
+   "Stage": "Final",
+   "Candidates (mean)": "L3 0.44, N2 0.39, N4 0.50",
+   "Chosen": "N4",
+   "Why": "highest mean, not lower on either 1.7B model"
+  }
+ ]
+}

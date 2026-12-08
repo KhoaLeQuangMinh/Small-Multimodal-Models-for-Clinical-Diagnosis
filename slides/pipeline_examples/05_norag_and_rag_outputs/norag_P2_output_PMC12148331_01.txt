@@ -1,0 +1,14 @@
+Reasoning for the case:
+R1. [CASE->S1: "living in Sao Paulo, Brazil, and working as a marble and tile setter in the construction industry"] The patient is exposed to construction environments, which can lead to occupational hazards.
+R2. [CASE->S2: "exposure to floodwater and ingestion of contaminated water 10 days prior to symptom onset"] The patient had recent exposure to contaminated water, which is a key factor in the diagnosis.
+R3. [CASE->S1: "acute, diffuse abdominal pain, arterial hypotension, and jaundice"] These are classic signs of sepsis and multi-organ failure, which can be caused by severe infections.
+R4. [CASE->S3: "abdominal CT scan revealed pneumoperitoneum near the gallbladder and bile ducts"] Pneumoperitoneum is a sign of peritonitis, which can be caused by infection.
+R5. [CASE->S4: "exploratory laparotomy with cholecystectomy was performed, but no gastroduodenal perforation was observed"] The laparotomy suggests an acute abdomen, but no perforation was found.
+R6. [CASE->S5: "jaundice, acute renal failure requiring hemodialysis, and alveolar hemorrhage necessitating orotracheal intubation"] These are severe systemic manifestations of a life-threatening infection.
+
+Candidates:
+C1. leptospirosis: explains R1, R2, R3, R4, R5. [OWN] Leptospirosis is a zoonotic disease caused by Leptospira bacteria, often transmitted through contaminated water. It presents with fever, jaundice, hypotension, and multi-organ failure, which aligns with the patient's symptoms. The exposure to contaminated water and the presence of pneumoperitoneum support this diagnosis.
+C2. sepsis: explains R1, R3, R5; does not explain R2, R4. [OWN] Sepsis is a systemic infection that can cause the symptoms described, but it is not specific to a single pathogen and lacks the specific infectious etiology seen in leptospirosis.
+C3. malaria: explains R1, R3, R5; does not explain R2, R4. [OWN] Malaria is transmitted through mosquito bites and can cause fever, jaundice, and organ failure, but the patient's exposure to contaminated water and the presence of pneumoperitoneum are more consistent with leptospirosis.
+
+Final diagnosis: leptospirosis

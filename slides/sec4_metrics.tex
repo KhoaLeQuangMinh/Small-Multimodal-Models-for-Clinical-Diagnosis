@@ -1,0 +1,95 @@
+% ============================================================================ 5. EVALUATION METRICS
+\section{Metrics}
+
+\begin{frame}[t]{Evaluation Metrics (1/2): Generation Metrics}
+\tx
+We evaluate every stage (RAG, teacher, and fine-tuning) with the \textbf{same frozen scorers} so all models are directly comparable. First, \genm{Generation Metrics} measure diagnosis quality:
+
+\vspace{3mm}
+\begin{columns}[T]
+\begin{column}{.54\textwidth}\tx
+\begin{itemize}
+\item \genm{Macro-F1 (main metric):} F1 averaged equally across all 20 diseases, so rare diseases count as much as common ones.
+\item \genm{Top-1 (= Micro-F1):} share of cases where \texttt{Final diagnosis} matches the gold disease.
+\item \genm{Top-3:} share of cases where the gold disease is among candidates \texttt{C1--C3}.
+\item \genm{Format failure:} share of replies that break the required layout (missing or off-list diagnosis, or invalid \texttt{C1--C3}).
+\end{itemize}
+\end{column}
+\begin{column}{.43\textwidth}
+\centering
+\begin{tikzpicture}[
+  bx/.style={draw=genCol,fill=genCol!8,rounded corners=3pt,align=center,font=\fontsize{7.5}{9.2}\selectfont,text width=52mm,inner sep=4pt}]
+\node[bx] (a) {\genm{1. Generation Metrics}\\Is the diagnosis right?};
+\node[bx,below=3.5mm of a,draw=ragCol,fill=ragCol!8] (b) {\ragm{2. Use-of-RAG Metrics}\\Did it reason honestly from context?};
+\node[bx,below=3.5mm of b,draw=retCol,fill=retCol!8] (c) {\retm{3. Retrieval Metrics}\\Did the retriever find the right patients?};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{Evaluation Metrics (2/2): Use-of-RAG Metrics (How It Reasons)}
+\tx
+\ragm{Use-of-RAG Metrics} check whether a model actually uses the retrieved evidence, hallucinates quotes, or copies wrong patients. We reuse these exact metrics later for the teacher and fine-tuned models.
+
+\vspace{2.5mm}
+\begin{columns}[T]
+\begin{column}{.47\textwidth}\xs
+\capt{Real reply example (gold: leptospirosis; T1 = wrong)}
+\fbox{\parbox{0.96\linewidth}{\ttfamily\fontsize{6.1}{7.6}\selectfont
+R1. \textcolor{genCol}{[CASE->S1: "fever and jaundice"]} \checkmark\\
+R2. \textcolor{genCol}{[CASE->S3: "alveolar hemorrhage"]} \checkmark\\
+R7. \textcolor{ragCol}{[T1->S1: "recurrent abdominal pain"]} \checkmark\\
+C1. \textbf{leptospirosis}: \textcolor{ragCol}{[G3->S1: "fever, headache"]} \checkmark\\
+\ \ \ \ \textcolor{ownCol}{[OWN]} Endemic in Brazil; fits acute jaundice.\\
+C2. echinococcosis: \textcolor{ragCol}{[G1->S2: "cystic lesion"]} \checkmark\\
+Final diagnosis: \textbf{leptospirosis} \ (T1 was echinococcosis)
+}}
+\end{column}
+\begin{column}{.51\textwidth}\xs
+\capt{How each \ragm{Use-of-RAG} metric is calculated}
+\begin{itemize}
+\item \ragm{Real citations (Case / RAG):} quotes verified in that exact line.\\
+  Case: \textcolor{genCol}{2/2 = 100\%} \quad|\quad RAG: \textcolor{ragCol}{3/3 = 100\%}
+\item \ragm{Citations from RAG:} $\dfrac{\textcolor{ragCol}{T + G}}{\textcolor{ragCol}{T + G} + \textcolor{ownCol}{\text{OWN}}} = \dfrac{\textcolor{ragCol}{3}}{\textcolor{ragCol}{3} + \textcolor{ownCol}{1}} = \mathbf{75\%}$
+\item \ownm{[OWN] share:} $\dfrac{\textcolor{ownCol}{\text{OWN}}}{\text{all tags}} = \dfrac{\textcolor{ownCol}{1}}{6} = \mathbf{17\%}$
+\item \ragm{Followed wrong context:} \texttt{T1} was wrong (echinococcosis), but model picked leptospirosis $\to$ \textbf{did not copy} (0).
+\item \ragm{RAG helps / harms:} wrong $\to$ right vs.\ right $\to$ wrong against the same model without RAG.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{RAG Retrieval Metrics (Offline, No LLM)}
+\tx
+Before running any LLM, we score retrievers on masked queries (694 train cases leave-one-article-out to choose; 150 val cases reported):
+
+\vspace{2mm}
+\begin{columns}[T]
+\begin{column}{.32\textwidth}\sm
+\retm{Hit@k:} share of cases where a matching patient appears in top $k$.
+\end{column}
+\begin{column}{.33\textwidth}\sm
+\retm{MRR@10:} mean $1/\text{rank}$ of the first matching patient (used to choose).
+\end{column}
+\begin{column}{.32\textwidth}\sm
+\retm{Precision@k:} average share of top-$k$ patients with the true disease.
+\end{column}
+\end{columns}
+
+\vspace{3mm}
+\centering
+\xs
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \retm{Train} & Val & Val & Val & Val & Val \\
+Retriever & \retm{MRR@10} & MRR@10 & Hit@1 & Hit@2 & Hit@3 & Hit@5 \\
+\midrule
+BM25 (keyword baseline) & 0.55 & 0.65 & 0.55 & 0.67 & 0.71 & 0.78 \\
+BioClinical-ModernBERT-base & 0.49 & 0.57 & 0.43 & 0.63 & 0.68 & 0.73 \\
+BioClinical-ModernBERT (PubMed-tuned) & 0.58 & 0.63 & 0.53 & 0.61 & 0.68 & 0.77 \\
+Qwen3-Embedding-0.6B & 0.62 & 0.71 & 0.61 & 0.73 & 0.79 & 0.85 \\
+\textbf{Hybrid (BM25 weight 0.25 + Qwen3-Emb)} & \textbf{0.63} & 0.70 & 0.60 & 0.72 & 0.79 & 0.84 \\
+Hybrid (BM25 weight 0.50 + Qwen3-Emb) & 0.62 & 0.71 & 0.61 & 0.75 & 0.79 & 0.86 \\
+\bottomrule
+\end{tabular}
+\end{frame}

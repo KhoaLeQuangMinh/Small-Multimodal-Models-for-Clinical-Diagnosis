@@ -1,0 +1,40 @@
+% ============================================================================ 8. FINE-TUNING RESULTS
+\section{Fine-Tuning}
+
+\begin{frame}[t]{Fine-Tuning Results on Validation (150 Cases, Final RAG)}
+\tx
+We fine-tuned \textbf{Qwen3-1.7B} (thinking off, LoRA on the 603 teacher traces) and scored every checkpoint with the same frozen \genm{Generation} + \ragm{Use-of-RAG} metrics:
+
+\vspace{2mm}
+\centering
+\fontsize{6.5}{8.1}\selectfont\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc|ccccc@{}}
+\toprule
+ & \multicolumn{4}{c|}{\genm{Generation Metrics}} & \multicolumn{5}{c}{\ragm{Use-of-RAG Metrics}} \\
+Model (2 patients + 3 cards) & F1 & Top-1 & Top-3 & Fail & Real (RAG/Case) & Cit.\ RAG & \texttt{[OWN]} & Wrong ctx & Med.\ tok. \\
+\midrule
+Base Qwen3-1.7B, thinking off & 0.47 & 0.54 & 0.75 & 29\% & 83\% / 93\% & 77\% & 11\% & 35 / 60 & 1,382 \\
+Base Qwen3-1.7B, thinking on & 0.51 & 0.59 & 0.76 & 26\% & 75\% / 82\% & 72\% & 14\% & 30 / 60 & 1,615 \\
+\midrule
+\textbf{Fine-tuned Qwen3-1.7B} & \textbf{0.45} & \textbf{0.57} & \textbf{0.79} & \textbf{2\%} & \textbf{99\% / 97\%} & 63\% & 17\% & \textbf{26 / 60} & \textbf{927} \\
+\bottomrule
+\end{tabular}
+
+\vspace{3mm}
+\begin{columns}[T]
+\begin{column}{.48\textwidth}\tx
+\capt{Cleaner reasoning}
+\begin{itemize}
+\item Format failures drop \textbf{29\% $\to$ 2\%}; real RAG citations jump \textbf{83\% $\to$ 99\%}.
+\item Wrong-context copying drops \textbf{58\% $\to$ 43\%}, matching the teacher's RAG / \texttt{[OWN]} balance.
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}\tx
+\capt{Chosen checkpoint}
+\begin{itemize}
+\item \textbf{lr $2\times 10^{-4}$, epoch 3} has the highest validation \genm{Macro-F1} (0.45) among fine-tuned runs.
+\item vs.\ Base (off): top-1 \textbf{54\% $\to$ 57\%}, top-3 \textbf{75\% $\to$ 79\%}, 33\% shorter replies.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}

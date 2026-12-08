@@ -1,0 +1,68 @@
+% ============================================================================ 6. RAG EXPERIMENTS
+\section{RAG Experiments}
+
+\begin{frame}[t]{RAG Experiment Design: What We Tested}
+\tx
+On 150 validation cases (3 models: Qwen3-1.7B, MedPsy-1.7B, Qwen2.5-3B, cited prompt P2), we tested four choices in order:
+
+\vspace{3mm}
+\sm
+\begin{tabular}{@{}L{32mm}L{58mm}L{46mm}@{}}
+\toprule
+\textbf{Stage} & \textbf{Options tested} & \textbf{Question} \\
+\midrule
+\textbf{1. Retriever} & BM25 vs.\ Hybrid (BM25 + Qwen3-Emb), plus random (floor) and true-disease (ceiling) & Does a better retriever improve diagnosis? \\
+\addlinespace[1.5mm]
+\textbf{2. Patient count} & $k = 1, 2, 3, 5$ top patients; 3 different diagnoses & How many patients help most? \\
+\addlinespace[1.5mm]
+\textbf{3. Representation} & Full block (\texttt{S\#} + \texttt{I\#} + \texttt{K\#}) vs.\ compact block (only cited lines) & Does shorter input work as well? \\
+\addlinespace[1.5mm]
+\textbf{4. Disease cards} & All 20 cards, 3 by weighted vote, 3 by similarity, and patients + cards together & Do checklist cards help alone or with patients? \\
+\bottomrule
+\end{tabular}
+
+\vspace{4mm}
+\sm
+\textbf{Decision rule (fixed before running):} pick the highest mean validation \genm{Macro-F1} across both 1.7B models, with no drop on either. A gain under 0.03 keeps the simpler setup.
+\end{frame}
+
+\begin{frame}[t]{RAG Experiment Results \& Final Choice (Validation)}
+\begin{columns}[T]
+\begin{column}{.56\textwidth}\xs
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}L{34mm}cccc@{}}
+\toprule
+Setup tested (thinking on for 1.7B) & Qwen3 & MedPsy & Mean & Qwen2.5 \\
+ & 1.7B & 1.7B & 1.7B & 3B \\
+\midrule
+No RAG & 0.12 & 0.41 & 0.27 & 0.12 \\
+Random patients (floor) & 0.18 & 0.26 & 0.22 & 0.09 \\
+BM25, 2 patients & 0.40 & 0.41 & 0.41 & 0.34 \\
+Hybrid, 1 patient & 0.46 & 0.46 & 0.46 & 0.36 \\
+Hybrid, 2 patients (full) & 0.51 & 0.38 & 0.44 & 0.42 \\
+Hybrid, 3 patients & 0.47 & 0.47 & 0.47 & 0.38 \\
+Hybrid, 5 patients & 0.48 & 0.43 & 0.46 & 0.44 \\
+3 different diagnoses & 0.30 & 0.39 & 0.34 & 0.40 \\
+Compact patient block & 0.50 & 0.45 & 0.48 & 0.47 \\
+All 20 disease cards & 0.22 & 0.33 & 0.28 & 0.19 \\
+3 cards by vote only & 0.37 & 0.41 & 0.39 & 0.37 \\
+\midrule
+\textbf{2 patients + 3 voted cards} & \textbf{0.51} & \textbf{0.49} & \textbf{0.50} & \textbf{0.43} \\
+\midrule
+Oracle: true-disease (ceiling) & 0.83 & 0.66 & 0.75 & 0.82 \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{.42\textwidth}\tx
+\capt{Final RAG system chosen}
+\textbf{Hybrid retriever + 2 full patients + 3 disease cards (by weighted vote).}
+
+\vspace{2.5mm}
+\begin{itemize}
+\item Lifts mean 1.7B \genm{Macro-F1} from \textbf{0.27 $\to$ 0.50} (oracle ceiling = 0.75).
+\item Improves both 1.7B models: Qwen3-1.7B \textbf{0.12 $\to$ 0.51}, MedPsy-1.7B \textbf{0.41 $\to$ 0.49}.
+\item On Qwen3-1.7B: \ragm{RAG helps 48\%} of cases and harms only \textbf{3\%}.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}

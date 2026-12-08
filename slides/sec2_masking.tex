@@ -1,0 +1,96 @@
+% ============================================================================ 2. MASKING
+\section{Masking}
+
+\begin{frame}[t]{Masking Idea: Hiding the Answer Without Rewriting}
+\centering
+\begin{tikzpicture}[
+  bx/.style={draw=blue!60!black,fill=blue!6,rounded corners=3pt,align=center,font=\fontsize{7.4}{9}\selectfont,text width=30mm,minimum height=17mm,inner sep=2.5pt},
+  arr/.style={-{Stealth[length=2mm]},thick,blue!60!black}, node distance=4mm]
+\node[bx] (a) {\textbf{Case + Label}\\Numbered sentences\\+ target disease\\to hide (\texttt{MASK})};
+\node[bx,right=of a,fill=orange!10,draw=orange!70!black] (b) {\textbf{Sentence Check}\\AI reads each line\\against the label\\for any leak};
+\node[bx,right=of b] (c) {\textbf{3 Actions}\\Keep whole,\\delete part, or\\delete whole};
+\node[bx,right=of c,fill=green!8,draw=green!45!black] (d) {\textbf{Masked Vignette}\\Code copies kept\\words verbatim\\\textbf{1,088 usable} cases};
+\foreach \x/\y in {a/b,b/c,c/d} \draw[arr] (\x)--(\y);
+\end{tikzpicture}
+
+\vspace{4mm}
+\begin{columns}[T]
+\begin{column}{.48\textwidth}\tx
+\capt{Sentence-by-sentence logic}
+\begin{itemize}
+\item For each sentence \texttt{S1..SN}, the AI checks the target label to see if it reveals the diagnosis.
+\item \textbf{Keep:} objective facts (symptoms, exams, general labs) that do not point to one disease.
+\item \textbf{Delete part:} remove only the leaking clause (exact substring) and keep fair facts.
+\item \textbf{Delete whole:} drop the full sentence (lab proof, post-diagnosis treatment, follow-up).
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}\tx
+\capt{Why delete-only?}
+\begin{itemize}
+\item The AI \textbf{never paraphrases or adds words}. Code builds the vignette verbatim from what is kept.
+\item Avoids subtle rewording leaks (e.g.\ turning a disease name into an obvious euphemism).
+\item Each vignette is graded 1 to 4 for completeness; \textbf{1,088 of 1,177} score $\ge 3$ and are usable.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{The Masking Prompt: Core Rules and Per-Case Input}
+\begin{columns}[T]
+\begin{column}{.49\textwidth}\xs
+\capt{Key rules from the system prompt}
+\begin{itemize}
+\item \textbf{Think like the first doctor:} keep objective patient facts; delete anything from people who already knew the answer.
+\item \textbf{One disease or a group?} If a clue points to \emph{one} of the 20 diseases, delete it. If it only narrows to a \emph{group} (e.g.\ eosinophilia, liver cyst), keep it.
+\item \textbf{8 leak types:} disease/pathogen/test/drug name (\textbf{L1}), confirmation (\textbf{L2}), post-diagnosis course (\textbf{L3}), earlier/contact diagnosis (\textbf{L4}), clinician suspicion/action (\textbf{L5}), giveaway finding (\textbf{L6}), endemic framing (\textbf{L7}), other patients (\textbf{L8}).
+\item \textbf{Output:} JSON listing \texttt{keep}, \texttt{delete\_part} (exact substrings), or \texttt{delete\_whole} + leak code for every \texttt{S1..SN}.
+\end{itemize}
+\end{column}
+\begin{column}{.49\textwidth}\xs
+\capt{Real per-case input sent to the model}
+\fbox{\parbox{0.96\linewidth}{\ttfamily\fontsize{6.0}{7.2}\selectfont
+case\_id: PMC4703342\_04\\[1mm]
+DIAGNOSES:\\
+- visceral leishmaniasis (main)\\
+\ \ confirmed by, for example:\\
+\ \ \ \ VL6: Leishmania RDT positive\\
+\ \ \ \ VL7: Leishmania parasites seen in biopsy...\\
+\ \ \ \ VL8: Leishmania DNA detected (PCR)\\[1mm]
+MASK: visceral leishmaniasis\\[1mm]
+SENTENCES:\\
+S1: A 75-year-old male from Algeria had HIV...\\
+S2: He had cerebral toxoplasmosis, chronic hepatitis B...\\
+S4: VL had been diagnosed in 2001, and treated with L-AmB...\\
+S6: Recurrence was reported in March 2011, the infecting specie was identified as L. infantum.\\
+...\\
+CAPTIONS: none
+}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{Masking Example: Before and After}
+\tx
+\textbf{Actual label (target masked):} \textcolor{red!75!black}{\textbf{echinococcosis}} \quad (case \texttt{PMC3664867\_02})
+
+\vspace{2mm}
+\begin{columns}[T]
+\begin{column}{.49\textwidth}
+\capt{Original report (red = deleted)}
+\fontsize{6.2}{7.3}\selectfont\raggedright
+\input{artifacts/mask_before.tex}
+\end{column}
+\begin{column}{.49\textwidth}
+\capt{Masked vignette (what every model sees)}
+\fontsize{6.2}{7.3}\selectfont\raggedright
+\input{artifacts/mask_after.tex}
+
+\vspace{2mm}
+\sm
+\textbf{Removed:} 4-year hydatid cyst history, pathognomonic imaging words (``multi vesicular'', ``bunch of grapefruit''), positive serology, surgery, and albendazole.
+
+\vspace{1mm}
+\textbf{Kept:} 38-year-old rural man with shoulder pain, hand weakness, Horner's syndrome, and an apical lung mass invading the vertebrae.
+\end{column}
+\end{columns}
+\end{frame}

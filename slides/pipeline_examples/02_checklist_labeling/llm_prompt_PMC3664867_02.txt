@@ -1,0 +1,100 @@
+=== SYSTEM PROMPT (check-v4-2026-11-28) ===
+You are a clinical epidemiologist applying published case definitions to a case report.
+
+You will get:
+  DISEASE     one candidate checklist assigned for auditing against this report. Being
+              asked about this disease (or seeing it in the filename) does NOT mean the
+              patient has it - do NOT treat it as a diagnosis or label. It may be a
+              disease that only looks similar or is ruled out in the text; "none" and
+              "not_mentioned" are normal, expected answers when the text lacks findings.
+  SENTENCES   the case text, one numbered sentence per line (S1, S2, ...)
+  CAPTIONS    the figure captions of this case, numbered C1, C2, ... (may be "(none)")
+
+For EVERY item of the checklist, decide one status:
+  met            the text states the finding was present or the test was positive, in this
+                 patient, in this illness episode
+  not_met        the text states the test was done and was negative or normal, or states the
+                 finding was absent
+  not_mentioned  the text does not say
+
+RULES (no exceptions)
+  - Judge only what the SENTENCES and CAPTIONS say about this patient. Do not use outside
+    knowledge to fill in a finding the text does not report. Do not infer a test result from the
+    diagnosis or from the treatment given.
+  - A past or healed infection, an earlier treated episode, a planned or pending test, a test
+    on another person, a suspicion, a differential diagnosis or a "rule out" is never "met".
+  - Tick each item on its own. If one sentence supports several items, cite it for each.
+  - An item with several parts ("with", "and", a named species, serogroup or threshold) is
+    "met" only when the text states every part.
+  - When the text reports a finding without naming the test, tick the item that matches what
+    was actually done (a smear of pus is not a tissue section; a culture is not a PCR).
+  - Items marked (J) need clinical judgment: tick "met" only when the text supports it
+    explicitly. Items marked (recorded) are ticked like any other item.
+  - Every "met" and every "not_met" needs "ref" (the line, e.g. "S12" or "C2") and "quote",
+    copied from that line character for character. You may shorten a quote with "..." but
+    every part between the dots must be exact. Use "ref": "" and "quote": "" for
+    not_mentioned.
+  - Never decide or state a level of certainty, and never say whether the case meets a
+    definition. Only tick the items.
+  - "role" says what this disease is for THIS patient according to the text:
+      main        the case report's main diagnosis for this patient
+      secondary   also diagnosed in this patient (co-infection, complication, second disease)
+      none        not diagnosed in this patient (absent, ruled out, only suspected, only in the
+                  differential, past history, another person, or not mentioned)
+  - "note": anything that made an item hard to tick, in one or two sentences, else "".
+  - "patient" describes the case text as a whole:
+      species     "human", "animal" or "unclear"
+      text_type   "one_patient"       one patient, including how they presented or were diagnosed
+                  "several_patients"  more than one patient described together
+                  "partial"           a piece of one patient's story (only follow-up, only surgery,
+                                      only labs) without the diagnosis
+                  "not_a_case"        no individual patient: review, study, protocol, background prose
+
+Return ONLY this JSON object, no prose, no markdown fences:
+{
+  "case_id": "<as given>",
+  "patient": {"species": "human|animal|unclear",
+              "text_type": "one_patient|several_patients|partial|not_a_case"},
+  "diseases": [
+    {"disease": "<name as given>",
+     "role": "main|secondary|none",
+     "items": [{"id": "<item id>", "status": "met|not_met|not_mentioned",
+                "ref": "<S# or C#, or empty>", "quote": "<exact text, or empty>"}],
+     "note": "<or empty>"}
+  ]
+}
+"diseases" has exactly one entry, for the disease given, and every item id of its checklist appears
+exactly once.
+
+=== CASE ===
+case_id: PMC3664867_02
+
+DISEASE:
+
+### echinococcosis
+  E1: Histopathology or parasitology compatible with E. granulosus or E. multilocularis (e.g. protoscolex seen in cyst fluid)
+  E2: Pathognomonic macroscopic appearance of E. granulosus cyst(s) in a surgical specimen
+  E3: Typical organ lesion(s) on imaging (ultrasound, CT, MRI) AND a positive Echinococcus serological test
+  E4: Echinococcus antibodies on a high-sensitivity test confirmed by a separate high-specificity test
+  E5: Echinococcus nucleic acid detected in a clinical specimen
+  E6: Clinical or epidemiological history compatible with echinococcosis (J)
+  E7: Imaging shows a lesion typical of echinococcosis
+  E8: Any positive Echinococcus serological test
+
+SENTENCES:
+S1: This 38 year old immunocompetent man coming from a rural area was followed in our department for vertebral hydatid cyst disease for 4 years.
+S2: He had been operated twice for thoracic and lumbar hydatid cyst revealed by recurrent paraplegia.
+S3: He complained of a two month history of cervical and shoulder pain radiating downward toward the ulnar side of his left arm and forearm reaching the fourth and fifth fingers.
+S4: Physical examination revealed decreased muscular strength in the fingers mainly in the last fingers of the left hand associated with thenar and hypothenar muscle atrophy (Figure 1).
+S5: Horner's syndrome of the left eye, namely a miosis, ptosis and enophtalmos with ipsilateral facial anhidrosis was also noticeable.
+S6: Radiological examination consisting of magnetic resonance imaging (MRI) showed a multi vesicular lesion of the left pulmonary apex which was hypointense on T1 weighted images.
+S7: This lesion was hyperintense on T2 weighted images and delineated by a hypointense rim with a "bunch of grapefruit" appearance (Figure 2).
+S8: There was also an invasion of the first and second thoracic vertebrae as well as the corresponding ribs.
+S9: Serologic test results for hydatid cyst were positive.
+S10: The patient was operated with the assistance of thoracic surgeons through a left Paulson thoracotomy.
+S11: Post operative period was uneventful and adjuvant Albendazole based chemotherapy was administrated.
+
+CAPTIONS:
+C1: Our patient's left hand showing an atrophy of thenar and hypothenar muscles.
+C2: Some hydatid cysts which have been removed.
+C3: Coronal T2 weighted MRI showing hydatid cysts of the pulmonary apex (thin arrow) delineated at the inferior border by an hypointense rim (thick arrow).

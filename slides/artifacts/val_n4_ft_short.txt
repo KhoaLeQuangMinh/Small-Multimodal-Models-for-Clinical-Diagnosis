@@ -1,0 +1,23 @@
+FINE-TUNED (ft2, epoch 3)
+798 tokens | final: leptospirosis | gold: leptospirosis
+
+Reasoning for the case:
+[... R1-R6: facts from the case, [CASE] citations only ...]
+R7. [T1->S1: "recurrent abdomina..."] The similar past patient with
+    echinococcosis also presented with recurrent abdomin [...]
+R8. [T1->S11: "moderate ascites,..."] The similar past patient with
+    echinococcosis had a large right hepatic cystic lesi [...]
+Candidates:
+C1. leptospirosis: explains R1 to R8. [G3->S1: "fever, headache,
+    c..."] [OWN] Leptospirosis is endemic in Brazil and causes acute
+    jaundice, hypotension, pneumoperitoneum, and alveolar hemorrhage,
+    and the combination [...]
+C2. echinococcosis: explains R1, R2, R3, R4, R5, and R6; does not
+    explain R7 or R8. [G1->S2: "Imaging shows a le..."] [OWN] Although
+    echinococcosis can cause jaundice and pneumoperitoneum, it
+    typically presents with [...]
+C3. ascariasis: explains R1, R2, R3, R4, and R6; does not explain R5
+    or R7. [G2->S1: "abdominal discomfo..."] [OWN] Ascariasis can
+    cause abdominal pain and jaundice, but it does not cause
+    pneumoperitoneum, alveolar [...]
+Final diagnosis: leptospirosis

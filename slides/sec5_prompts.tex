@@ -1,0 +1,63 @@
+% ============================================================================ 4. PROMPT SETUP & TEST
+\section{Prompt Setup}
+
+\begin{frame}[t]{Prompt Setup: Testing Whether the Model Actually Reasons}
+\tx
+We do not just want a lucky guess. We want to see if the model uses \textbf{real evidence from the case and context}, or hallucinates. To make reasoning checkable, we propose our \textbf{cited structured prompt (P2)}:
+
+\vspace{3mm}
+\begin{columns}[T]
+\begin{column}{.50\textwidth}\tx
+\capt{Three-part reply format}
+\begin{enumerate}
+\item \textbf{Reasoning (\texttt{R1..R10}):} one clinical finding per line, starting with a source tag and exact quote.
+\item \textbf{Candidates (\texttt{C1--C3}):} top 3 diseases from our 20-disease list, stating which R-lines each explains.
+\item \textbf{Final diagnosis:} must match \texttt{C1} exactly.
+\end{enumerate}
+\end{column}
+\begin{column}{.48\textwidth}\tx
+\capt{Why this format matters}
+\begin{itemize}
+\item Every quote is checked automatically against its exact line in the prompt.
+\item Directly powers our \ragm{Use-of-RAG Metrics} (real citations, RAG reliance, blind copying).
+\item Used identically across RAG, teacher traces, and fine-tuning.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{3.5mm}
+\sm
+\capt{Short example of the output format}
+\fbox{\parbox{0.97\linewidth}{\ttfamily\fontsize{6.6}{8.0}\selectfont
+R1. \textcolor{genCol}{[CASE->S3: "two month history of cervical and shoulder pain"]} Progressive upper-limb pain.\\
+R7. \textcolor{ragCol}{[T1->K1: "Histopathology ... shows the distinctive form"]} Past patient confirmed by biopsy.\\
+C1. echinococcosis: explains R1--R6; \textcolor{ragCol}{[G1->S2: "Imaging shows a lesion typical of echinococcosis"]} \textcolor{ownCol}{[OWN]} Fits apical mass.\\
+Final diagnosis: echinococcosis
+}}
+\end{frame}
+
+\begin{frame}[t]{What Each Source Tag Refers To in the Prompt}
+\fontsize{6.3}{7.4}\selectfont
+\begin{tabular}{@{}L{28mm}L{34mm}L{74mm}@{}}
+\toprule
+\textbf{Tag in reply} & \textbf{Refers to} & \textbf{Actual context block in the prompt} \\
+\midrule
+\textcolor{genCol}{\texttt{[CASE->S1: "..."]}} & Patient's masked case (sentence \texttt{S\#}) & \texttt{Case:}\\
+ & & \texttt{S1: This 38 year old immunocompetent man coming from a rural area.} \\
+\addlinespace[0.8mm]
+\textcolor{ragCol}{\texttt{[T1->S1: "..."]}} & Retrieved past patient's case text (\texttt{S\#}) & \texttt{[T1] Past patient, confirmed diagnosis: paracoccidioidomycosis}\\
+ & & \texttt{S1: A 48-year-old male rural worker presented with a bleeding oral ulcer...} \\
+\addlinespace[0.8mm]
+\textcolor{ragCol}{\texttt{[T1->I1: "..."]}} & Past patient's image caption (\texttt{I\#}) & \texttt{Image captions:}\\
+ & & \texttt{I1: Clinical photograph showing a 4 cm oral ulcer with hemorrhagic dots.} \\
+\addlinespace[0.8mm]
+\textcolor{ragCol}{\texttt{[T1->K1: "..."]}} & Past patient's confirmation / key finding (\texttt{K\#}) & \texttt{How the diagnosis was confirmed:}\\
+ & & \texttt{K1: Histopathology shows the distinctive form of Paracoccidioides [S3]} \\
+\addlinespace[0.8mm]
+\textcolor{ragCol}{\texttt{[G1->S2: "..."]}} & Retrieved disease card note (\texttt{S\#}) & \texttt{[G1] Disease note: echinococcosis}\\
+ & & \texttt{S2: Supports the diagnosis: Imaging shows a lesion typical of echinococcosis} \\
+\addlinespace[0.8mm]
+\textcolor{ownCol}{\texttt{[OWN]}} & Model's own medical knowledge & \emph{Not in prompt.} Allowed only for general medical reasoning (never specific criteria or lab thresholds from memory). \\
+\bottomrule
+\end{tabular}
+\end{frame}
