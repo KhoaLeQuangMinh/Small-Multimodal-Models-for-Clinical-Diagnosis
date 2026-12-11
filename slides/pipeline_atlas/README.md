@@ -1,6 +1,6 @@
 # Interactive Pipeline Atlas (`slides/pipeline_atlas/`)
 
-Builds [`../../slm_v2_full_pipeline.html`](../../slm_v2_full_pipeline.html), a single-file, offline-ready HTML explorer covering the entire SLM-v2 pipeline (Stages 1 to 9).
+Builds [`../../docs/slm_v2_full_pipeline.html`](../../docs/slm_v2_full_pipeline.html), a single-file, offline-ready HTML explorer covering the entire SLM-v2 pipeline (Stages 1 to 9).
 
 ## Contents
 
@@ -9,9 +9,9 @@ Builds [`../../slm_v2_full_pipeline.html`](../../slm_v2_full_pipeline.html), a s
 
 ## Usage
 
-Open `slm_v2_full_pipeline.html` directly in any modern browser (standalone, no server needed).
+Open `docs/slm_v2_full_pipeline.html` directly in any modern browser (standalone, no server needed).
 
-To regenerate `slm_v2_full_pipeline.html` after editing pipeline code, slides, prompts, or node descriptions:
+To regenerate `docs/slm_v2_full_pipeline.html` after editing pipeline code, slides, prompts, or node descriptions:
 
 ```bash
 python3 slides/pipeline_atlas/build_pipeline_html.py

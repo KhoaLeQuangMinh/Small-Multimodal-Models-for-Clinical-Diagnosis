@@ -6,7 +6,8 @@ All notable updates to the SLM-v2 pipeline on branch `exp/rag-v2` are documented
 
 ## [Unreleased] - 2026-12-11
 
-- **2026-12-11 08:16:00 +07:00** | `[docs]` `(changelog)` Added root `CHANGELOG.md`, updated root `README.md` with Stages 7-9 (`teacher/`, `finetune/`, `eval_reasoning/`, `slides/`, `slm_v2_full_pipeline.html`), and added `slides/pipeline_atlas/README.md` documenting how to open or regenerate the self-contained HTML atlas.
+- **2026-12-11 08:18:00 +07:00** | `[refactor]` `(docs)` Moved `slm_v2_full_pipeline.html` into `docs/slm_v2_full_pipeline.html` and updated `slides/pipeline_atlas/build_pipeline_html.py`, `slides/pipeline_atlas/README.md`, and `README.md`.
+- **2026-12-11 08:16:00 +07:00** | `[docs]` `(changelog)` Added root `CHANGELOG.md`, updated root `README.md` with Stages 7-9 (`teacher/`, `finetune/`, `eval_reasoning/`, `slides/`, `docs/slm_v2_full_pipeline.html`), and added `slides/pipeline_atlas/README.md` documenting how to open or regenerate the self-contained HTML atlas.
 - **2026-12-11 08:14:00 +07:00** | `[docs]` `(pipeline_atlas)` Added self-contained interactive HTML pipeline atlas (`slm_v2_full_pipeline.html`) and reproducible builder scripts (`slides/pipeline_atlas/build_pipeline_html.py`, `slides/pipeline_atlas/node_details.py`) featuring Presenting Mode (default) and Understanding Mode, overview diagram (`d0`), 4 clickable detail diagrams (`d1`–`d4`), 32 Step Inspector modals with 17 mini visuals and 13 result tables, a searchable 35-term Glossary, smooth SVG/code pan-and-zoom, and 85 embedded files including base64-embedded `slides/weekly_report.pdf` (`ad9b31a`).
 
 ---

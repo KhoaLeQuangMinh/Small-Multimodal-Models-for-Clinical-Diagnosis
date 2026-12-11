@@ -17,7 +17,7 @@ from node_details import NODES_DATA
 HERE = pathlib.Path(__file__).resolve()
 DATASETS = HERE.parents[2] if HERE.parent.name == "pipeline_atlas" else pathlib.Path("/Users/apple/VGU/Year 4 2026-2027/Project_Dr. Tran Duc Khanh/Datasets")
 ROOT = DATASETS.parent
-OUT = DATASETS / "slm_v2_full_pipeline.html"
+OUT = DATASETS / "docs" / "slm_v2_full_pipeline.html"
 
 BRANCH_FILES = [
     "README.md",
