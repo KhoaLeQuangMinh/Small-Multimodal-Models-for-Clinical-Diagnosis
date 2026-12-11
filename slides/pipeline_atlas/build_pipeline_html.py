@@ -125,6 +125,15 @@ def detect_lang(path: str) -> str:
 def load_files():
     files = {}
     for rel in BRANCH_FILES:
+        local_p = DATASETS / rel
+        if local_p.exists():
+            txt = local_p.read_text(encoding="utf-8", errors="replace")
+            files[rel] = {
+                "lang": detect_lang(rel),
+                "source": "exp/rag-v2",
+                "content": txt,
+            }
+            continue
         r = subprocess.run(
             ["git", "-C", str(DATASETS), "show", f"origin/exp/rag-v2:{rel}"],
             capture_output=True,
