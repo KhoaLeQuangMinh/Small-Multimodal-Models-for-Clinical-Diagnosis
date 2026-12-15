@@ -1,0 +1,42 @@
+% ============================================================================
+% 2. STAGE 8: HELD-OUT TEST RESULTS (244 CASES, RUN ONCE)
+% ============================================================================
+\section{Held-Out Test}
+
+\begin{frame}[t]{Stage 8: Held-Out Test Results (244 Unseen Cases, Run Once)}
+\centering
+\includegraphics[width=0.92\textwidth,height=0.45\textheight,keepaspectratio]{figures/fig_stages8_9_test_faithfulness.png}
+
+\vspace{1.5mm}
+\begin{columns}[T]
+\begin{column}{.63\textwidth}
+\xs\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccc|ccccc@{}}
+\toprule
+Model (N4 RAG) & F1 & Top-1 & Top-3 & Fail & Real (RAG/Case) & Wrong ctx & Med.\ tok. \\
+\midrule
+Base off & 0.48 & 57\% & 78\% & 26\% & 82\% / 93\% & 51 / 103 & 1,314 \\
+Base on & \textbf{0.53} & 59\% & 78\% & 36\% & 73\% / 83\% & 40 / 103 & 1,564 \\
+\rowcolor{winBg}
+\textbf{Fine-tuned} & \textbf{0.53} & \textbf{64\%} & \textbf{83\%} & \textbf{1\%} & \textbf{99\% / 99\%} & \textbf{37 / 103} & \textbf{936} \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{.34\textwidth}
+\xs\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+McNemar Test & Only 1 & Only 2 & $p$ \\
+\midrule
+\rowcolor{winBg}
+Base off vs.\ \textbf{FT} & 14 & \textbf{30} & \textbf{0.02} \\
+Base on vs.\ FT & 25 & \textbf{35} & 0.25 \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+
+\vspace{2mm}
+\sm
+FT jumps \textbf{57\% $\to$ 64\% Top-1} ($p=0.02$), reaches \textbf{83\% Top-3} (155 vs.\ 139 correct), cuts format fails \textbf{36\% $\to$ 1\%}, hits \textbf{99\% real citations}, and uses \textbf{40\% fewer tokens} than Base on.
+\end{frame}

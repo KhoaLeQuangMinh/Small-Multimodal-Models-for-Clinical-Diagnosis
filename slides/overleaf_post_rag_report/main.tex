@@ -1,0 +1,71 @@
+% Post-RAG Weekly Progress Report (Concise 5-slide Overleaf Beamer deck)
+% Works cleanly in Overleaf (default pdfLaTeX OR XeLaTeX) and locally with:
+%     tectonic main.tex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Frankfurt}
+\usecolortheme{default}
+\usefonttheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=6mm,text margin right=6mm}
+\setbeamerfont{frametitle}{size=\normalsize}
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \@tempdima=\textwidth \advance\@tempdima by\beamer@leftmargin \advance\@tempdima by\beamer@rightmargin
+  \begin{beamercolorbox}[sep=0.14cm,left,wd=\the\@tempdima]{frametitle}
+    \usebeamerfont{frametitle}\vbox{}\vskip-1ex\strut\insertframetitle\strut\par\vskip-1.2ex
+  \end{beamercolorbox}\vspace{-0.5mm}}
+\makeatother
+\setbeamertemplate{footline}{\hfill{\fontsize{7}{8}\selectfont\color{gray}\insertframenumber\,/\,\inserttotalframenumber}\hspace{4mm}\vspace{2mm}}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\setlength{\tabcolsep}{4pt}
+
+\definecolor{genCol}{RGB}{25,85,180}
+\definecolor{ragCol}{RGB}{0,128,110}
+\definecolor{ownCol}{RGB}{191,69,32}
+\definecolor{winBg}{RGB}{252,240,235}
+
+\newcommand{\genm}[1]{\textcolor{genCol}{\textbf{#1}}}
+\newcommand{\ragm}[1]{\textcolor{ragCol}{\textbf{#1}}}
+\newcommand{\ownm}[1]{\textcolor{ownCol}{\textbf{#1}}}
+
+\newcommand{\tx}{\fontsize{8.2}{10.5}\selectfont}
+\newcommand{\sm}{\fontsize{7.4}{9.2}\selectfont}
+\newcommand{\xs}{\fontsize{6.6}{8.1}\selectfont}
+\newcommand{\capt}[1]{{\fontsize{8}{9.5}\selectfont\bfseries\color{structure}#1}\par\vspace{1mm}}
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{itemize items}[circle]
+
+\title{Small Language Models for Tropical Disease Diagnosis}
+\subtitle{Post-RAG Progress: Teacher Distillation, LoRA Fine-Tuning, Test \& Faithfulness}
+\author{SLM-v2 Team (Branch \texttt{exp/rag-v2})}
+\date{15 December 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\input{sections/sec0_overview}
+\input{sections/sec1_teacher_sft}
+\input{sections/sec2_test}
+\input{sections/sec3_reasoning}
+
+\end{document}

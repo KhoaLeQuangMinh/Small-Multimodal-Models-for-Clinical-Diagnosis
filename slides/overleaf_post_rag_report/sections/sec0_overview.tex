@@ -1,0 +1,16 @@
+% ============================================================================
+% 0. PIPELINE CONTEXT
+% ============================================================================
+\section{Overview}
+
+\begin{frame}[t]{Where We Are: Frozen RAG (Stages 1--5) $\to$ Post-RAG Focus (Stages 6--9)}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.69\textheight,keepaspectratio]{figures/fig_overview_d0.png}
+
+\vspace{2mm}
+\sm
+\begin{tabular}{@{}L{0.46\textwidth}L{0.49\textwidth}@{}}
+\textbf{Frozen baseline (Stages 1--5):} 1,177 clean cases (783 train / 150 val / 244 test), delete-only masking, \texttt{P2} prompt, and Hybrid RRF \texttt{N4} (0.27 $\to$ 0.50 Val F1). &
+\ownm{This update (Stages 6--9):} Teacher distillation (\texttt{694} $\to$ \texttt{603}), LoRA SFT on \texttt{Qwen3-1.7B}, held-out Test (\texttt{244}), and reasoning verification.
+\end{tabular}
+\end{frame}

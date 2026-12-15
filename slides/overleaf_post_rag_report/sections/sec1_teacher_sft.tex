@@ -1,0 +1,39 @@
+% ============================================================================
+% 1. STAGES 6 & 7: TEACHER DISTILLATION + LORA FINE-TUNING (1 SLIDE)
+% ============================================================================
+\section{Teacher \& LoRA SFT}
+
+\begin{frame}[t]{Stages 6--7: Blind Teacher Distillation (\texttt{694} $\to$ \texttt{603}) \& LoRA SFT}
+\centering
+\includegraphics[width=0.94\textwidth,height=0.45\textheight,keepaspectratio]{figures/fig_stages6_7_teacher_lora.png}
+
+\vspace{1.5mm}
+\begin{columns}[T]
+\begin{column}{.45\textwidth}\sm
+\capt{Stage 6: Blind Teacher (\texttt{Gemini Hydrogen High})}
+\begin{itemize}
+  \item Solves 694 masked Train cases with Leave-One-Out RAG and \textbf{no gold label} (\textbf{0.84 F1}, \textbf{87\% Top-1}, \textbf{0\% fail}, \textbf{100\% real citations}).
+  \item Drops 90 wrong traces + 1 batch leak $\to$ \textbf{603 clean traces} (paired with plain \texttt{P2} input).
+  \item Trains \texttt{Qwen3-1.7B} (thinking off, bf16, LoRA $r=16, \alpha=32$, reply-only loss, no truncation).
+\end{itemize}
+\end{column}
+\begin{column}{.53\textwidth}
+\capt{Stage 7: Validation Results (150 Val Cases, N4 RAG)}
+\xs\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccc|ccc@{}}
+\toprule
+Model & F1 & Top-1 & Top-3 & Fail & Real (RAG/Case) & Wrong & Tok. \\
+\midrule
+Base (off) & 0.47 & 54\% & 75\% & 29\% & 83\% / 93\% & 35/60 & 1,382 \\
+Base (on) & \textbf{0.51} & \textbf{59\%} & 76\% & 26\% & 75\% / 82\% & 30/60 & 1,615 \\
+\rowcolor{winBg}
+\textbf{Fine-tuned} & 0.45 & 57\% & \textbf{79\%} & \textbf{2\%} & \textbf{99\% / 97\%} & \textbf{26/60} & \textbf{927} \\
+\bottomrule
+\end{tabular}
+
+\vspace{1.5mm}
+\xs
+Fine-tuning slashes format failures (\textbf{29\% $\to$ 2\%}), raises real RAG citations (\textbf{83\% $\to$ 99\%}), reduces wrong-context copying, and cuts length by \textbf{33\%}.
+\end{column}
+\end{columns}
+\end{frame}

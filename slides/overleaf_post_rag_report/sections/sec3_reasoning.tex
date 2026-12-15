@@ -1,0 +1,61 @@
+% ============================================================================
+% 3. STAGE 9: CAUSAL REASONING VERIFICATION (244 TEST CASES)
+% ============================================================================
+\section{Reasoning Checks}
+
+\begin{frame}[t]{Stage 9: Reasoning Logic (NLI) \& Causal Faithfulness (244 Test Cases)}
+\begin{columns}[T]
+\begin{column}{.49\textwidth}
+\capt{Check 1: How the NLI Logic Works}
+\xs
+An automated quote check only verifies matching text. Check 1 uses \textbf{DeBERTa-v3-mnli} to score whether each \texttt{R}-line claim logically follows from its exact cited prompt line as premise:
+\begin{itemize}
+  \item \ragm{Supported (Entailment):} claim follows logically from the quote.
+  \item \textbf{Neutral / Unsupported:} extra jump beyond the quoted line.
+  \item \ownm{Contradicted:} claim conflicts with the cited prompt line.
+\end{itemize}
+
+\vspace{1.5mm}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & \texttt{R}-lines & \ragm{Supported} & Neutral & \ownm{Contrad.} \\
+\midrule
+Base off & 4,630 & 38.4\% & 55.5\% & 6.1\% (RAG: 22.5\%) \\
+Base on & 2,501 & 15.5\% & 75.0\% & 7.7\% (RAG: 17.1\%) \\
+\rowcolor{winBg}
+\textbf{Fine-tuned} & 2,637 & \textbf{61.4\%} & \textbf{34.0\%} & \textbf{4.4\% (RAG: 4.7\%)} \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{.48\textwidth}
+\capt{Check 2A: Prefill Truncation Sensitivity (Top-1)}
+\xs\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & 0\% CoT & 50\% & 100\% & Full \\
+\midrule
+Base off & 45.1\% & 27.5\% & 46.7\% & 57.0\% \\
+\rowcolor{winBg}
+\textbf{Fine-tuned} & 3.7\% & 7.0\% & 27.5\% & \textbf{63.5\%} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2.5mm}
+\capt{Check 2B: Donor Step Corruption (Correct Cases)}
+\includegraphics[width=\textwidth]{figures/fig_mini_corrupt.png}
+
+\vspace{1mm}
+\xs\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model ($n$) & \ragm{Flipped} & \ragm{Donor} & \ownm{Kept Orig.} & Invalid \\
+\midrule
+Base off (139) & 71.9\% & 64.0\% & 7.2\% & 20.9\% \\
+\rowcolor{winBg}
+\textbf{FT (155)} & \textbf{94.2\%} & \textbf{71.6\%} & \textbf{0.0\%} & \textbf{5.8\%} \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\end{frame}
