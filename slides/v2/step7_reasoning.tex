@@ -1,0 +1,48 @@
+% ============================================================================ STEP 7: REASONING CHECK
+\section{7 Reasoning}
+
+\transition{7}
+
+\begin{frame}[t]{Step 7 $\cdot$ Check the Reasoning (244 Test Cases)}
+\begin{columns}[T]
+\begin{column}{.49\textwidth}
+\capt{Check A: Does each claim follow from its quote?}
+\sm
+An NLI model (DeBERTa-v3) reads every \texttt{R}-line's claim against the exact line it cites and labels it \emph{supported}, \emph{neutral} or \emph{contradicted}.
+
+\vspace{2mm}
+\centering
+\begin{tikzpicture}
+\def\bw{45mm}
+\node[anchor=west,font=\fontsize{6.8}{8}\selectfont\bfseries] at (-24mm,5mm) {Claims supported by their quote};
+\hb{0}{Base, thinking off}{0.384}{38\%}{gray!50}
+\hb{1}{Base, thinking on}{0.155}{16\%}{gray!35}
+\hb{2}{\textbf{Fine-tuned}}{0.614}{61\%}{doneCol}
+\end{tikzpicture}
+
+\vspace{1.5mm}
+\raggedright\sm
+Contradicted claims also drop: 6.1\% $\to$ \textbf{4.4\%}.
+\end{column}
+\begin{column}{.49\textwidth}
+\capt{Check B: Swap the reasoning. Does the answer follow?}
+\sm
+On cases it got right, we keep the real patient but replace its \texttt{R}-lines with those written for \emph{another disease}, then let it finish.
+
+\vspace{2mm}
+\centering
+\begin{tikzpicture}
+\def\bw{45mm}
+\node[anchor=west,font=\fontsize{6.8}{8}\selectfont\bfseries] at (-24mm,5mm) {Kept the old answer anyway (lower = better)};
+\hb{0}{Base, thinking off}{0.072}{7.2\%}{gray!50}
+\hb{1}{\textbf{Fine-tuned}}{0.0}{\ 0.0\%}{doneCol}
+\node[anchor=west,font=\fontsize{6.8}{8}\selectfont\bfseries] at (-24mm,-11mm) {Switched to the swapped disease};
+\hb{3}{Base, thinking off}{0.640}{64\%}{gray!50}
+\hb{4}{\textbf{Fine-tuned}}{0.716}{72\%}{doneCol}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+
+\vspace{1mm}
+\resultbox{Supported claims 38\% $\to$ 61\%}{The fine-tuned model's claims follow from its quotes more often, and its answer moves with its reasoning. The quotes are not decoration. (Early-answering check and full tables: Backup.)}
+\end{frame}

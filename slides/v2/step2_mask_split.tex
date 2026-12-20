@@ -1,0 +1,60 @@
+% ============================================================================ STEP 2: HIDE THE ANSWER & SPLIT
+\section{2 Mask}
+
+\transition{2}
+
+\begin{frame}[t]{Step 2 $\cdot$ Hide the Answer (Example)}
+\tx
+\textbf{True diagnosis (hidden from the model):} \textcolor{red!75!black}{\textbf{echinococcosis}} \quad (case \texttt{PMC3664867\_02})
+
+\vspace{2mm}
+\begin{columns}[T]
+\begin{column}{.49\textwidth}
+\capt{Original report (red = deleted)}
+\fontsize{6.2}{7.3}\selectfont\raggedright
+\input{artifacts/mask_before.tex}
+\end{column}
+\begin{column}{.49\textwidth}
+\capt{Masked case (what every model sees)}
+\fontsize{6.2}{7.3}\selectfont\raggedright
+\input{artifacts/mask_after.tex}
+
+\vspace{2.5mm}
+\sm
+\begin{tikzpicture}
+\node[draw=nowCol!60,fill=nowCol!5,rounded corners=3pt,text width=62mm,align=left,inner sep=2mm] {%
+  \textbf{How:} an AI reads one sentence at a time and picks \emph{keep}, \emph{delete part} or \emph{delete whole}.
+  Code then copies the kept words exactly. \textbf{Nothing is ever reworded}, so no new hints can slip in.};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{Step 2 $\cdot$ Split by Article}
+\centering
+\tx
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Split & Patients & Usable & Articles & Used for \\
+\midrule
+Train & 783 & 694 & 664 & library of similar patients + teacher examples \\
+Validation & 150 & 150 & 148 & every design choice (RAG setup, checkpoint) \\
+Test & 244 & 244 & 226 & \textbf{locked}, run \textbf{once} at the very end \\
+\bottomrule
+\end{tabular}
+
+\vspace{5mm}
+\begin{columns}[T]
+\begin{column}{.52\textwidth}\tx
+\capt{Rules that keep the test fair}
+\begin{itemize}
+\item \textbf{Split by article:} no paper is in two splits, so a test patient's own report can never be retrieved.
+\item \textbf{Usable} = masked case still complete enough (score $\ge 3$ of 4). Validation and test keep only cases with official or lab proof.
+\item \textbf{Imbalanced:} echinococcosis is $\sim$25\% of cases, Zika and Chagas only a few. That is why our main metric is \genm{Macro-F1}, where every disease counts equally.
+\end{itemize}
+\end{column}
+\begin{column}{.44\textwidth}
+\resultbox{1,088 usable cases}{1,088 of 1,177 cases stay usable after masking. Split: 783 train / 150 validation / 244 test.}
+\end{column}
+\end{columns}
+\end{frame}

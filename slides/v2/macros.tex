@@ -1,0 +1,119 @@
+% Shared macros for weekly_report_v2.tex: roadmap diagram, transition slides, result boxes.
+
+\definecolor{doneCol}{RGB}{30,130,90}   % finished step (green)
+\definecolor{nowCol}{RGB}{35,75,170}    % step we are moving to (blue)
+
+% ---------------------------------------------------------------- step data
+% \defstep{n}{box title (may use \\)}{one-line name}{question}{result (may use \\)}
+\newcommand{\defstep}[5]{%
+  \expandafter\def\csname sttitle#1\endcsname{#2}%
+  \expandafter\def\csname stname#1\endcsname{#3}%
+  \expandafter\def\csname stq#1\endcsname{#4}%
+  \expandafter\def\csname stres#1\endcsname{#5}}
+\newcommand{\stname}[1]{\csname stname#1\endcsname}
+\newcommand{\stq}[1]{\csname stq#1\endcsname}
+
+\defstep{1}{Collect \&\\label cases}{Collect \& label cases}
+  {Which patients truly have each disease?}{1,177 patients\\20 diseases}
+\defstep{2}{Hide answer\\\& split}{Hide the answer \& split}
+  {Can a model see the case but not the answer?}{1,088 usable\\783 / 150 / 244}
+\defstep{3}{RAG: similar\\patients}{Add similar patients (RAG)}
+  {Do similar past patients help the diagnosis?}{Macro-F1\\0.27 $\to$ 0.50}
+\defstep{4}{Teacher writes\\examples}{A teacher writes examples}
+  {What does good cited reasoning look like?}{603 correct\\examples}
+\defstep{5}{Train the\\small model}{Train the small model}
+  {Can a 1.7B model learn that reasoning?}{Format errors\\29\% $\to$ 2\%}
+\defstep{6}{Final test\\(244 cases)}{Final test}
+  {Does it hold on cases never seen?}{Top-1\\57\% $\to$ 64\%}
+\defstep{7}{Check the\\reasoning}{Check the reasoning}
+  {Does the reasoning drive the answer?}{Supported claims\\38\% $\to$ 61\%}
+
+% ---------------------------------------------------------------- roadmap
+% \roadmap{k}: k = 0 plan (overview), k = 1..7 moving to step k (steps < k done), k = 8 all done
+\tikzset{
+  rm box/.style={rounded corners=3pt,align=center,text width=17mm,minimum height=13mm,inner sep=1.5pt,
+    font=\fontsize{7}{8.4}\selectfont\bfseries,line width=0.7pt},
+  rm badge/.style={circle,inner sep=0pt,minimum size=4.4mm,font=\fontsize{6.5}{7}\selectfont\bfseries,line width=0.9pt},
+  rm under/.style={align=center,text width=19.5mm,font=\fontsize{6.2}{7.4}\selectfont,anchor=north,inner sep=0pt},
+  plan box/.style={fill=nowCol!6,draw=nowCol!55,text=black},
+  plan badge/.style={fill=nowCol,draw=white,text=white},
+  plan under/.style={text=black!65,font=\fontsize{6.2}{7.4}\selectfont\itshape},
+  done box/.style={fill=doneCol!10,draw=doneCol,text=doneCol!60!black},
+  done badge/.style={fill=doneCol,draw=white,text=white},
+  done under/.style={text=doneCol!75!black,font=\fontsize{6.4}{7.6}\selectfont\bfseries},
+  now box/.style={fill=nowCol,draw=nowCol!70!black,text=white,text width=18.4mm,minimum height=15mm,
+    drop shadow={opacity=0.28,shadow xshift=0.7mm,shadow yshift=-0.7mm}},
+  now badge/.style={fill=white,draw=nowCol,text=nowCol},
+  now under/.style={text=nowCol,font=\fontsize{6.2}{7.4}\selectfont\itshape},
+  todo box/.style={fill=gray!5,draw=gray!35,text=gray!55},
+  todo badge/.style={fill=white,draw=gray!40,text=gray!55},
+  todo under/.style={},
+}
+\newcommand{\rmstate}[1]{\tikzset{cur box/.style={#1 box},cur badge/.style={#1 badge},cur under/.style={#1 under}}}
+
+\newcommand{\roadmap}[1]{%
+\begin{tikzpicture}
+\def\gap{21mm}
+% --- step boxes, badges and the text under each box
+\foreach \i in {1,...,7}{
+  \ifnum#1=0\relax \rmstate{plan}\def\bt{\i}\def\ut{}%
+  \else\ifnum\i<#1\relax \rmstate{done}\def\bt{$\checkmark$}\def\ut{\csname stres\i\endcsname}%
+  \else\ifnum\i=#1\relax \rmstate{now}\def\bt{\i}\def\ut{}%
+  \else \rmstate{todo}\def\bt{\i}\def\ut{}\fi\fi\fi
+  \node[rm box,cur box] (s\i) at ({(\i-1)*\gap},0) {\csname sttitle\i\endcsname};
+  \node[rm badge,cur badge] at (s\i.north) {\bt};
+  \node[rm under,cur under] at ({(\i-1)*\gap},-9mm) {\ut};
+}
+% --- arrows between steps
+\foreach \i in {1,...,6}{
+  \pgfmathtruncatemacro\j{\i+1}
+  \ifnum#1=0\relax \def\ac{nowCol!50}%
+  \else\ifnum\j<#1\relax \def\ac{doneCol}%
+  \else\ifnum\j=#1\relax \def\ac{nowCol}%
+  \else \def\ac{gray!35}\fi\fi\fi
+  \draw[-{Stealth[length=1.8mm]},line width=0.9pt,\ac,shorten <=0.6mm,shorten >=0.6mm] (s\i.east |- 0,0) -- (s\j.west |- 0,0);
+}
+% --- phase labels above the boxes
+\foreach \a/\b/\lab in {1/2/Prepare the data,3/5/Improve the model,6/7/Check it}{
+  \ifnum#1=0\relax \def\gc{nowCol!80}%
+  \else\ifnum\b<#1\relax \def\gc{doneCol}%
+  \else\ifnum\a>#1\relax \def\gc{gray!50}%
+  \else \def\gc{nowCol}\fi\fi\fi
+  \draw[\gc,line width=0.8pt,line cap=round] ([xshift=1mm]s\a.west |- 0,10.5mm) -- ([xshift=-1mm]s\b.east |- 0,10.5mm);
+  \node[\gc,font=\fontsize{6.6}{7.6}\selectfont\bfseries,anchor=south] at ($(s\a.west |- 0,10.9mm)!0.5!(s\b.east |- 0,10.9mm)$) {\MakeUppercase{\lab}};
+}
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- transition slide
+% \transition{k}: the roadmap alone, moving to step k
+\newcommand{\transition}[1]{%
+\begin{frame}{Roadmap: Step #1 of 7}
+\centering
+\roadmap{#1}
+\end{frame}}
+
+% ---------------------------------------------------------------- result box
+\newlength\rbw
+\newcommand{\resultbox}[2]{%
+\setlength\rbw{\linewidth}\addtolength\rbw{-4.8mm}%
+\begin{tikzpicture}
+\node[draw=doneCol,fill=doneCol!7,rounded corners=4pt,line width=0.8pt,text width=\rbw,align=left,inner sep=2.4mm] {%
+  {\fontsize{6.5}{8}\selectfont\bfseries\color{doneCol}RESULT}\\[0.6mm]
+  {\fontsize{15}{18}\selectfont\bfseries #1}\\[1.2mm]
+  {\fontsize{7.6}{9.6}\selectfont #2}};
+\end{tikzpicture}}
+
+% ---------------------------------------------------------------- horizontal bar rows
+% inside a tikzpicture: \def\bw{<length for value 1.0>}, then \hb{row}{label}{value}{shown text}{fill}
+\newcommand{\hb}[5]{%
+  \node[anchor=east,font=\fontsize{6.8}{8}\selectfont,align=right] at (-1mm,{-#1*5.2mm}) {#2};
+  \fill[#5,rounded corners=1pt] (0,{-#1*5.2mm-1.7mm}) rectangle ({#3*\bw},{-#1*5.2mm+1.7mm});
+  \node[anchor=west,font=\fontsize{6.8}{8}\selectfont\bfseries] at ({#3*\bw},{-#1*5.2mm}) {#4};}
+
+% before -> after tile
+\newcommand{\tile}[4][31mm]{% optional #1 = width
+\begin{tikzpicture}
+\node[draw=doneCol,fill=doneCol!6,rounded corners=4pt,line width=0.7pt,text width=#1,minimum height=14.5mm,align=center,inner sep=1.5mm] {%
+  {\fontsize{7}{8.5}\selectfont #2}\\[1.2mm]
+  {\fontsize{9}{11}\selectfont\color{gray}#3}\ {\fontsize{9}{11}\selectfont$\to$}\ {\fontsize{14}{16}\selectfont\bfseries\color{doneCol!70!black}#4}};
+\end{tikzpicture}}

@@ -1,0 +1,76 @@
+% ============================================================================ STEP 3: RAG
+\section{3 RAG}
+
+\transition{3}
+
+\begin{frame}[t]{Before Step 3 $\cdot$ How We Score Every Answer}
+\tx
+Every model must answer in the \textbf{same 3-part format}, so each quote can be checked by code:
+
+\vspace{2mm}
+\fbox{\parbox{0.97\linewidth}{\ttfamily\fontsize{6.6}{8.2}\selectfont
+\textcolor{gray}{\textbf{1 Reasoning}}\quad R1. \textcolor{genCol}{[CASE->S3: "two month history of cervical and shoulder pain"]} Progressive upper-limb pain.\\
+\phantom{\textbf{1 Reasoning}}\quad R7. \textcolor{ragCol}{[T1->K1: "Histopathology ... shows the distinctive form"]} Past patient confirmed by biopsy.\\
+\textcolor{gray}{\textbf{2 Candidates}}\quad C1. echinococcosis: explains R1--R6; \textcolor{ownCol}{[OWN]} Fits the apical mass.\  (C2, C3 ...)\\
+\textcolor{gray}{\textbf{3 Answer}}\quad\ \ Final diagnosis: echinococcosis
+}}
+
+\vspace{1mm}
+{\sm \textcolor{genCol}{\texttt{CASE}} = quote from this patient \quad \textcolor{ragCol}{\texttt{T1}, \texttt{G1}} = quote from a retrieved patient or disease note \quad \textcolor{ownCol}{\texttt{[OWN]}} = the model's own medical knowledge\par}
+
+\vspace{3mm}
+\centering
+\begin{tikzpicture}[
+  mb/.style={rounded corners=3pt,line width=0.8pt,text width=42mm,minimum height=21mm,align=left,inner sep=2mm,anchor=north,font=\fontsize{7.2}{9}\selectfont}]
+\node[mb,draw=genCol,fill=genCol!6] at (0,0) {\genm{1. Is the diagnosis right?}\\[0.6mm]
+  \genm{Macro-F1} (main; every disease counts equally), Top-1, Top-3, format errors.};
+\node[mb,draw=ragCol,fill=ragCol!6] at (47mm,0) {\ragm{2. Is the reasoning honest?}\\[0.6mm]
+  \ragm{Citation recall}: determines if the output is entirely supported by cited passages.};
+\node[mb,draw=retCol,fill=retCol!6] at (94mm,0) {\retm{3. Did search find the right patients?}\\[0.6mm]
+  \retm{Retrieval}: Hit@k, MRR@10. Scored with no LLM, before any model runs.};
+\end{tikzpicture}
+
+\vspace{1.5mm}
+{\sm The scorer code is \textbf{frozen}: the same code scores RAG, the teacher and the fine-tuned model.\par}
+\end{frame}
+
+\begin{frame}[t]{Step 3 $\cdot$ Add Similar Patients (RAG)}
+\begin{columns}[T]
+\begin{column}{.40\textwidth}
+\capt{What the model now receives}
+\centering
+\begin{tikzpicture}[
+  ib/.style={rounded corners=3pt,line width=0.7pt,text width=44mm,align=left,inner sep=1.8mm,font=\fontsize{7}{8.6}\selectfont},
+  arr/.style={-{Stealth[length=2mm]},thick,gray!70}]
+\node[ib,draw=genCol,fill=genCol!6] (c) {\textbf{The masked case}};
+\node[ib,draw=ragCol,fill=ragCol!6,below=2mm of c] (p) {\textbf{2 most similar past patients}\\found by hybrid search (keywords + embeddings), with how each was confirmed};
+\node[ib,draw=ragCol,fill=ragCol!6,below=2mm of p] (g) {\textbf{3 disease notes}\\checklist cards for the 3 diseases the retrieved patients vote for};
+\node[ib,draw=nowCol,fill=nowCol,text=white,below=4mm of g,align=center] (m) {\textbf{Small model} (1.7B) $\to$ answer};
+\draw[arr] (g.south) -- (m.north);
+\end{tikzpicture}
+
+\vspace{3mm}
+\raggedright\sm
+We tested 4 choices in order: search method, 1--5 patients, full vs.\ short text, disease notes. The decision rule was \textbf{fixed before running}. Full table in Backup.
+\end{column}
+\begin{column}{.58\textwidth}
+\capt{Macro-F1 on validation (mean of Qwen3-1.7B and MedPsy-1.7B)}
+\begin{tikzpicture}
+\def\bw{55mm}
+\hb{0}{No RAG}{0.27}{0.27}{gray!45}
+\hb{1}{Random past patients}{0.22}{0.22}{gray!45}
+\hb{2}{Keyword search, 2 patients}{0.41}{0.41}{gray!45}
+\hb{3}{Hybrid search, 2 patients}{0.44}{0.44}{gray!45}
+\hb{4}{\textbf{Hybrid, 2 patients + 3 notes}}{0.50}{0.50 \textcolor{doneCol}{\ chosen}}{doneCol}
+\draw[gray!70,dashed,line width=0.7pt,rounded corners=1pt] (0,{-5*5.2mm-1.7mm}) rectangle ({0.75*\bw},{-5*5.2mm+1.7mm});
+\node[anchor=east,font=\fontsize{6.8}{8}\selectfont,align=right] at (-1mm,{-5*5.2mm}) {Ceiling: true-disease patients};
+\node[anchor=west,font=\fontsize{6.8}{8}\selectfont\bfseries,gray] at ({0.75*\bw},{-5*5.2mm}) {0.75};
+\draw[gray!40] (0,1.8mm) -- (0,{-5*5.2mm-2.2mm});
+\end{tikzpicture}
+
+\vspace{3mm}
+\resultbox{Macro-F1 0.27 $\to$ 0.50}{Both models improve: Qwen3-1.7B 0.12 $\to$ 0.51, MedPsy-1.7B 0.41 $\to$ 0.49. Random patients do not help, so the gain comes from \emph{similar} ones.}
+\end{column}
+\end{columns}
+
+\end{frame}

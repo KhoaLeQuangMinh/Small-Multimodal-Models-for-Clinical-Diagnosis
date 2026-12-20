@@ -1,0 +1,31 @@
+% ============================================================================ SUMMARY & NEXT STEPS
+\section{Summary}
+
+\begin{frame}[t]{All 7 Steps Done: The Full Picture}
+\centering\vspace{2mm}
+\roadmap{8}
+
+\vspace{5mm}
+\begin{tikzpicture}
+\node[rounded corners=4pt,draw=doneCol,fill=doneCol!6,line width=0.8pt,text width=136mm,align=center,inner sep=2.8mm,font=\fontsize{8.2}{10.4}\selectfont] {%
+  A \textbf{1.7B model}, given 2 similar patients and 3 disease notes and trained on 603 teacher examples,
+  reaches \textbf{64\% Top-1} on 244 unseen cases with \textbf{1\% format errors}, and its answer follows its own reasoning.};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[t]{Next Steps: Questions We Will Answer}
+\tx
+To make each design choice evidence-based, not arbitrary, we will test these 4 questions next:
+
+\vspace{4mm}
+\centering
+\begin{tikzpicture}[
+  q/.style={rounded corners=4pt,draw=nowCol!60,fill=nowCol!5,line width=0.7pt,text width=62mm,minimum height=19mm,align=left,inner sep=2.6mm,anchor=north west,font=\fontsize{7.8}{9.8}\selectfont},
+  n/.style={circle,fill=nowCol,text=white,font=\fontsize{8}{9}\selectfont\bfseries,minimum size=5.4mm,inner sep=0pt}]
+\node[q] (a) at (0,0) {\textbf{Why 3 to 10 reasoning lines?}\\[1mm]Compare different line limits on validation and keep the one that works best.};
+\node[q] (b) at (70mm,0) {\textbf{Why this answer format?}\\[1mm]Compare our cited format with plain free-text reasoning on validation.};
+\node[q] (c) at (0,-23mm) {\textbf{Why these Use-of-RAG metrics?}\\[1mm]Link each metric to a published metric, so our numbers can be compared with other work.};
+\node[q] (d) at (70mm,-23mm) {\textbf{Why fine-tune with RAG?}\\[1mm]Train a second model on teacher examples written \emph{without} RAG, and test both models with and without RAG.};
+\foreach \x/\k in {a/1,b/2,c/3,d/4} \node[n] at (\x.north west) {\k};
+\end{tikzpicture}
+\end{frame}

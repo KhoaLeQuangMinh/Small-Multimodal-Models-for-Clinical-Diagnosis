@@ -1,0 +1,89 @@
+% Weekly progress report v2: the same work told as a 7-step workflow.
+% A roadmap diagram is shown again after every step (green = done, blue = up next).
+% Build from this folder:
+%     xelatex weekly_report_v2.tex   (run twice for frame numbers)
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Frankfurt}
+\usecolortheme{default}
+\usefonttheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=6mm,text margin right=6mm}
+\setbeamerfont{frametitle}{size=\normalsize}
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \@tempdima=\textwidth \advance\@tempdima by\beamer@leftmargin \advance\@tempdima by\beamer@rightmargin
+  \begin{beamercolorbox}[sep=0.14cm,left,wd=\the\@tempdima]{frametitle}
+    \usebeamerfont{frametitle}\vbox{}\vskip-1ex\strut\insertframetitle\strut\par\vskip-1.2ex
+  \end{beamercolorbox}\vspace{-0.5mm}}
+\makeatother
+\setbeamertemplate{footline}{\hfill{\fontsize{7}{8}\selectfont\color{gray}\insertframenumber\,/\,\inserttotalframenumber}\hspace{4mm}\vspace{2mm}}
+
+\usepackage{fontspec}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[normalem]{ulem}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,shadows}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\setlength{\tabcolsep}{4pt}
+
+% Consistent colors for metric groups across the entire deck
+\definecolor{genCol}{RGB}{25,85,180}
+\definecolor{ragCol}{RGB}{0,128,110}
+\definecolor{ownCol}{RGB}{200,95,0}
+\definecolor{retCol}{RGB}{115,55,165}
+
+\newcommand{\genm}[1]{\textcolor{genCol}{\textbf{#1}}}
+\newcommand{\ragm}[1]{\textcolor{ragCol}{\textbf{#1}}}
+\newcommand{\ownm}[1]{\textcolor{ownCol}{\textbf{#1}}}
+\newcommand{\retm}[1]{\textcolor{retCol}{\textbf{#1}}}
+
+\newcommand{\tx}{\fontsize{8.3}{10.6}\selectfont}
+\newcommand{\sm}{\fontsize{7.4}{9.2}\selectfont}
+\newcommand{\xs}{\fontsize{6.6}{8.0}\selectfont}
+\newcommand{\capt}[1]{{\fontsize{8}{9.5}\selectfont\bfseries\color{structure}#1}\par\vspace{1mm}}
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{itemize items}[circle]
+
+\input{v2/macros}
+
+\title{Small Language Models for Tropical Disease Diagnosis}
+\subtitle{Weekly Progress Update}
+\author{\fontsize{8.5}{11}\selectfont
+  Le Quang Minh Khoa - 10423057 \\
+  Nguyen Vo Minh Khoi - 10423063 \\
+  Nguyen Duc Khang - 10423054 \\
+  Phan Thanh Hung - 10423051 \\
+  Duong Quy Trang - 10423110
+}
+\institute{\fontsize{8.5}{10.5}\selectfont
+  \textbf{Instructor:} Dr.\ Tran Duc Khanh \qquad \textbf{Mentor:} Mr.\ Le Viet Tin
+}
+\date{15 December 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\input{v2/overview}
+\input{v2/step1_collect}
+\input{v2/step2_mask_split}
+\input{v2/step3_rag}
+\input{v2/step4_teacher}
+\input{v2/step5_train}
+\input{v2/step6_test}
+\input{v2/step7_reasoning}
+\input{v2/summary}
+
+\appendix
+\input{v2/backup}
+
+\end{document}

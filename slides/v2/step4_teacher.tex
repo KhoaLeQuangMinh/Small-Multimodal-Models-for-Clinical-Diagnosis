@@ -1,0 +1,44 @@
+% ============================================================================ STEP 4: TEACHER
+\section{4 Teacher}
+
+\transition{4}
+
+\begin{frame}[t]{Step 4 $\cdot$ A Teacher Writes Worked Examples}
+\begin{columns}[T]
+\begin{column}{.47\textwidth}\tx
+\capt{What the teacher gets}
+\begin{itemize}
+\item \textbf{Teacher:} Gemini Hydrogen High, a much larger model.
+\item \textbf{Same input as the student:} the masked case plus the same RAG context (2 patients + 3 notes). No answer, no web.
+\item \textbf{Same answer format}, plus 5 teaching lines: \emph{show the steps a careful physician would take; copy every quote exactly; use the context only where it fits this patient.}
+\end{itemize}
+
+\vspace{2mm}
+\capt{How good is the teacher? (same frozen scorers)}
+\sm
+\genm{Macro-F1} \textbf{0.84} \quad \genm{Top-1} 87\% \quad \genm{Format errors} 0\%\\
+\ragm{Followed wrong context} \textbf{7\%} (25 of 338)
+\end{column}
+\begin{column}{.49\textwidth}
+\capt{Keeping only good examples}
+\centering
+\begin{tikzpicture}[
+  fb/.style={rounded corners=3pt,align=center,minimum height=8mm,font=\fontsize{7.4}{9}\selectfont,line width=0.7pt},
+  note/.style={font=\fontsize{6.6}{8}\selectfont,align=left,anchor=west,text=red!60!black}]
+\node[fb,draw=nowCol!60,fill=nowCol!8,minimum width=56mm] (a) at (0,0) {\textbf{694} teacher replies (1 per usable training case)};
+\node[fb,draw=nowCol!60,fill=nowCol!8,minimum width=46mm] (b) at (0,-10.5mm) {\textbf{604} with the correct diagnosis};
+\node[fb,draw=doneCol,fill=doneCol!12,minimum width=36mm] (c) at (0,-21mm) {\textbf{603} examples kept};
+\draw[-{Stealth[length=2mm]},thick,gray!60] (a) -- (b);
+\draw[-{Stealth[length=2mm]},thick,gray!60] (b) -- (c);
+\node[note] at (1mm,-5.25mm) {$-$90 wrong};
+\node[note] at (1mm,-15.75mm) {$-$1 leak};
+\end{tikzpicture}
+
+\vspace{1.5mm}
+\raggedright{\xs Wrong: 58 had the true disease missing from the context, 32 had it but did not pick it. Leak: one reply mentioned another case.\par}
+
+\vspace{2.5mm}
+\resultbox{603 correct examples}{Checked, cited reasoning covering all 20 diseases.}
+\end{column}
+\end{columns}
+\end{frame}

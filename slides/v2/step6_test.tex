@@ -1,0 +1,32 @@
+% ============================================================================ STEP 6: FINAL TEST
+\section{6 Test}
+
+\transition{6}
+
+\begin{frame}[t]{Step 6 $\cdot$ Final Test (244 Locked Cases, Run Once)}
+\centering
+\tx\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Qwen3-1.7B, 2 patients + 3 notes & \genm{Macro-F1} & \genm{Top-1} & \genm{Top-3} & \genm{Format errors} & \ragm{Citation recall} & Tokens \\
+\midrule
+Base, thinking off & 0.48 & 57\% & 78\% & 26\% & 38\% & 1,314 \\
+Base, thinking on & 0.53 & 59\% & 78\% & 36\% & 16\% & 1,564 \\
+\rowcolor{doneCol!10}\textbf{Fine-tuned} & \textbf{0.53} & \textbf{64\%} & \textbf{83\%} & \textbf{1\%} & \textbf{61\%} & \textbf{936} \\
+\bottomrule
+\end{tabular}
+
+\vspace{5mm}
+\begin{columns}[T]
+\begin{column}{.48\textwidth}
+\resultbox{Top-1 57\% $\to$ 64\%}{Compared with the same model before training (thinking off). The difference is significant: exact McNemar test, 30 vs.\ 14 cases won, $p = 0.02$.}
+\end{column}
+\begin{column}{.48\textwidth}\tx
+\capt{Against the base model with thinking on}
+\begin{itemize}
+\item Same \genm{Macro-F1} (0.53), higher \genm{Top-1} (64\% vs.\ 59\%; $p = 0.25$, not significant).
+\item \textbf{1\% vs.\ 36\%} format errors and \textbf{40\% shorter} replies.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}

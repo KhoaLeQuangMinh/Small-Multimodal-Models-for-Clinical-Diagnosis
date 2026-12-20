@@ -1,0 +1,32 @@
+% ============================================================================ STEP 5: TRAIN
+\section{5 Train}
+
+\transition{5}
+
+\begin{frame}[t]{Step 5 $\cdot$ Train the Small Model}
+\capt{What we did}
+\begin{columns}[T]
+\begin{column}{.48\textwidth}\tx
+\begin{itemize}
+\item \textbf{Model:} Qwen3-1.7B, thinking off, LoRA fine-tuning.
+\item \textbf{Data:} the 603 teacher examples, with the 5 teaching lines removed from the prompt.
+\end{itemize}
+\end{column}
+\begin{column}{.48\textwidth}\tx
+\begin{itemize}
+\item \textbf{Same input as before:} masked case + 2 patients + 3 notes.
+\item \textbf{Checkpoint:} highest validation \genm{Macro-F1} (lr $2\times10^{-4}$, epoch 3).
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{5mm}
+\capt{Base model $\to$ fine-tuned (validation, 150 cases)}
+\centering
+\tile[24.5mm]{\genm{Format errors}}{29\%}{2\%}\hfill
+\tile[24.5mm]{\ragm{Followed wrong ctx}}{58\%}{43\%}\hfill
+\tile[24.5mm]{\ragm{Citation recall}}{25\%}{59\%}\hfill
+\tile[24.5mm]{\genm{Top-3 accuracy}}{75\%}{79\%}\hfill
+\tile[24.5mm]{Reply length (tokens)}{1,382}{927}
+
+\end{frame}

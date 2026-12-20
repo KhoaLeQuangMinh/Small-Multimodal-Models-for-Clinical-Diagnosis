@@ -1,0 +1,29 @@
+% ============================================================================ STEP 1: COLLECT & LABEL
+\section{1 Collect}
+
+\begin{frame}[t]{Step 1 $\cdot$ Collect \& Label Cases}
+\centering
+\begin{tikzpicture}[
+  bx/.style={draw=nowCol!60,fill=nowCol!5,rounded corners=3pt,align=center,font=\fontsize{7.4}{9}\selectfont,text width=29.5mm,minimum height=16mm,inner sep=2.5pt},
+  arr/.style={-{Stealth[length=2mm]},thick,nowCol!60}, node distance=4.2mm]
+\node[bx] (a) {\textbf{1. Keyword search}\\disease word lists over\\MultiCaRe case reports\\$\to$ 2,298 candidates};
+\node[bx,right=of a] (b) {\textbf{2. Checklists}\\official WHO / EU\\case definitions\\for 26 diseases};
+\node[bx,right=of b] (c) {\textbf{3. LLM judge}\\ticks each criterion with\\an exact quote; code\\checks quotes \& decides};
+\node[bx,right=of c,fill=doneCol!8,draw=doneCol] (d) {\textbf{4. Final filter}\\human, one patient,\\no duplicates, diseases\\with $>$20 patients};
+\foreach \x/\y in {a/b,b/c,c/d} \draw[arr] (\x)--(\y);
+\end{tikzpicture}
+
+\vspace{4mm}
+\begin{columns}[T]
+\begin{column}{.52\textwidth}\tx
+\capt{Why so careful?}
+\begin{itemize}
+\item A keyword hit is not a diagnosis: \emph{``malaria was ruled out''} also matches.
+\item So every label must meet a written clinical rule, and the LLM only ticks boxes. \textbf{Code}, not the LLM, makes the final pass/fail call.
+\end{itemize}
+\end{column}
+\begin{column}{.44\textwidth}
+\resultbox{1,177 patients}{20 diseases. Each label rests on official criteria (792), lab proof (163) or the authors' diagnosis (243). That is 1,198 labels, because some patients have two diseases.}
+\end{column}
+\end{columns}
+\end{frame}
