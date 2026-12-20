@@ -4,9 +4,10 @@ Evaluates every R-line (`R#. [SOURCE->LINE: "quote"] <claim>`) in the existing t
 for Base off (q17), Base on (q17t), and Fine-tuned (ft2e3) against the actual prompt line.
 
 Run on blackwell GPU:
-    ~/slm/.venv/bin/python eval_reasoning/check_entailment.py
+    ~/slm/.venv/bin/python eval_reasoning/check_entailment.py              # test_n4 (default)
+    ~/slm/.venv/bin/python eval_reasoning/check_entailment.py --split val  # val_n4 -> *_val.* output files
 """
-import collections, json, os, re, sys
+import argparse, collections, json, os, re, sys
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
@@ -114,10 +115,14 @@ def run_nli(model, tok, pairs, device, batch_size=64):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", choices=["test", "val"], default="test")
+    split = ap.parse_args().split
+    suffix = "" if split == "test" else f"_{split}"  # test keeps the original file names
     out_dir = os.path.join(ROOT, "runs", "reasoning_eval")
     os.makedirs(out_dir, exist_ok=True)
 
-    reqs = {r["case_id"]: r["messages"][1]["content"] for r in read_jsonl(os.path.join(ROOT, "runs/test_n4/requests_P2.jsonl"))}
+    reqs = {r["case_id"]: r["messages"][1]["content"] for r in read_jsonl(os.path.join(ROOT, f"runs/{split}_n4/requests_P2.jsonl"))}
     units_map = {cid: parse_units(msg) for cid, msg in reqs.items()}
     headers_map = {cid: parse_headers(msg) for cid, msg in reqs.items()}
 
@@ -133,7 +138,7 @@ def main():
     flagged_lines = []
 
     for tag in TAGS:
-        outs = read_jsonl(os.path.join(ROOT, f"runs/test_n4_{tag}/outputs/outputs_P2.jsonl"))
+        outs = read_jsonl(os.path.join(ROOT, f"runs/{split}_n4_{tag}/outputs/outputs_P2.jsonl"))
         all_rows = []
         valid_idx = []
         pairs = []
@@ -154,7 +159,7 @@ def main():
             all_rows[idx]["nli_probs"] = pred["probs"]
 
         # Save detailed JSONL
-        with open(os.path.join(out_dir, f"entailment_{tag}.jsonl"), "w", encoding="utf-8") as f:
+        with open(os.path.join(out_dir, f"entailment_{tag}{suffix}.jsonl"), "w", encoding="utf-8") as f:
             for r in all_rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
@@ -191,11 +196,11 @@ def main():
                     f"  CLAIM  : {r['claim']}\n"
                 )
 
-    with open(os.path.join(out_dir, "entailment_summary.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, f"entailment_summary{suffix}.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
-    with open(os.path.join(out_dir, "entailment_flagged_sample.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, f"entailment_flagged_sample{suffix}.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(flagged_lines))
-    print("Saved entailment_summary.json and entailment_flagged_sample.txt")
+    print(f"Saved entailment_summary{suffix}.json and entailment_flagged_sample{suffix}.txt")
 
 
 if __name__ == "__main__":
